@@ -35,7 +35,8 @@ export default async function handler(req, res) {
   const to = process.env.SUGGESTION_TO;
 
   if (!apiKey || !from || !to) {
-    return json(res, 503, { error: "Suggestion delivery is not configured yet." });
+    console.error("[suggestions] configuration_missing", { apiKey: Boolean(apiKey), from: Boolean(from), to: Boolean(to) });
+    return json(res, 503, { error: "خدمة استقبال الاقتراحات غير مكتملة الإعداد.", code: "CONFIG_MISSING" });
   }
 
   const safeSuggestion = escapeHtml(suggestion);
@@ -58,12 +59,14 @@ export default async function handler(req, res) {
     });
 
     if (!response.ok) {
-      // Do not expose provider responses or credentials to the browser.
-      return json(res, 502, { error: "The email provider could not accept this suggestion." });
+      // Log only provider status; never log credentials, recipient, or suggestion content.
+      console.error("[suggestions] provider_rejected", { status: response.status });
+      return json(res, 502, { error: "تعذّر على خدمة البريد قبول الاقتراح.", code: "PROVIDER_REJECTED" });
     }
 
     return json(res, 200, { ok: true });
-  } catch {
-    return json(res, 502, { error: "The suggestion could not be delivered." });
+  } catch (error) {
+    console.error("[suggestions] provider_request_failed", { name: error instanceof Error ? error.name : "UnknownError" });
+    return json(res, 502, { error: "تعذّر الاتصال بخدمة البريد.", code: "PROVIDER_UNREACHABLE" });
   }
 }
