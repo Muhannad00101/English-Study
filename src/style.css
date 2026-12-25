@@ -1333,3 +1333,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 [data-theme="dark"] .common-mistake-card p{color:#b3bed0}
 [data-theme="dark"] .level-card.is-locked,[data-theme="dark"] .unit-card.is-locked,[data-theme="dark"] .lesson-card.is-locked{background:#171f30}
 [data-theme="dark"] .level-open-button:disabled,[data-theme="dark"] .unit-open-button:disabled,[data-theme="dark"] .lesson-open:disabled{background:#39465b;color:#9aa6b8}
+
+.visual-teaching-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.visual-teaching-card{min-width:0;padding:16px;background:#fff;border:1px solid #e8ebf2;border-radius:12px}
+.visual-teaching-card>span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#eeebff;color:#705fcb;font:800 11px Manrope}
+.visual-teaching-card h3{font-size:13px;margin:10px 0 7px}
+.visual-teaching-card>p{font-size:11px;line-height:1.9;color:#68758a;margin:0 0 10px}
+.visual-teaching-example{display:flex;flex-direction:column;gap:5px;padding:10px;margin-top:8px;background:#f6f7fb;border-radius:8px}
+.visual-teaching-example b{font:700 11px Manrope;color:#51439c;text-align:left}
+.visual-teaching-example span{font-size:11px;color:#334158}
+.visual-teaching-example small{font-size:10px;line-height:1.7;color:#8993a3}
+.visual-mistakes-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0}
+.visual-mistake-card{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:#f7f6ff;border:1px solid #e6e1ff;border-radius:9px}
+.visual-mistake-card>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.visual-mistake-card small{font-size:9px;color:#8993a3}
+.visual-mistake-card del,.visual-mistake-card b{font:700 11px Manrope;overflow-wrap:anywhere;text-align:left}
+.visual-mistake-card del{color:#a36c72}
+.visual-mistake-card b{color:#51439c}
+.visual-mistake-card p{grid-column:1/-1;font-size:10px;line-height:1.7;color:#68758a;margin:0}
+[data-theme="dark"] .visual-teaching-card{background:#1a2639;border-color:#2a3850}
+[data-theme="dark"] .visual-teaching-card>p,[data-theme="dark"] .visual-teaching-example span,[data-theme="dark"] .visual-mistake-card p{color:#b3bed0}
+[data-theme="dark"] .visual-teaching-example{background:#202d42}
+[data-theme="dark"] .visual-mistakes-grid .visual-mistake-card{background:#24243b;border-color:#3c3764}
+@media(max-width:760px){.visual-teaching-grid{grid-template-columns:1fr}.visual-mistake-card{grid-template-columns:1fr}}
