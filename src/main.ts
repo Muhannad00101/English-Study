@@ -93,6 +93,7 @@ let activeLesson: number | null = null;
 let activeSection:'home'|'dictionary'|'saved'='home';
 let glossarySearch='';
 let glossaryCategory='All';
+let glossaryPage=0;
 let searchTerm = "";
 let selectedAnswers: Record<string,string> = readStored<Record<string,string>>(QUIZ_STORAGE_KEY,{});
 let checkedAnswers = new Set<string>(readStored<string[]>(QUIZ_STORAGE_KEY+"-checked",[]));
@@ -152,12 +153,17 @@ function dictionaryView(){
  const labels:Record<string,{ar:string;en:string}>={'All':{ar:'الكل',en:'All'},'Parts of speech':{ar:'أقسام الكلام',en:'Parts of speech'},'Sentence structure':{ar:'تركيب الجملة',en:'Sentence structure'},'Grammar':{ar:'القواعد',en:'Grammar'},'Pronunciation':{ar:'النطق والأصوات',en:'Pronunciation'},'Learning':{ar:'مفردات أساسية',en:'Basic vocabulary'}};
  const q=glossarySearch.trim().toLowerCase();
  const items=glossary.filter(item=>(glossaryCategory==='All'||item.category===glossaryCategory)&&(!q||[item.term,item.ar,item.definitionAr,item.definitionEn,item.example,item.category].join(' ').toLowerCase().includes(q)));
+ const pageSize=40;
+ const pageCount=Math.max(1,Math.ceil(items.length/pageSize));
+ glossaryPage=Math.min(glossaryPage,pageCount-1);
+ const pageItems=items.slice(glossaryPage*pageSize,(glossaryPage+1)*pageSize);
  return '<section class="dictionary-page">'+
- '<div class="dictionary-hero"><span class="eyebrow">M-LINGO · REFERENCE</span><h1>'+(language==='ar'?'القاموس ومرجع المصطلحات':'Dictionary & Glossary')+'</h1><p>'+(language==='ar'?'مرجع مبسّط للمفردات والمصطلحات اللغوية مع شرح وأمثلة.':'A simple reference for English vocabulary and language terms, with definitions and examples.')+'</p><div class="dictionary-count">'+glossary.length+' '+(language==='ar'?'مصطلحاً أساسياً':'essential terms')+'</div></div>'+
+ '<div class="dictionary-hero"><span class="eyebrow">M-LINGO · REFERENCE</span><h1>'+(language==='ar'?'القاموس ومرجع المصطلحات':'Dictionary & Glossary')+'</h1><p>'+(language==='ar'?'مرجع مبسّط للمفردات والمصطلحات اللغوية مع شرح وأمثلة.':'A simple reference for English vocabulary and language terms, with definitions and examples.')+'</p><div class="dictionary-count">'+glossary.length+' '+(language==='ar'?'كلمة ومصطلح':'words and terms')+'</div></div>'+
  '<div class="dictionary-toolbar"><label class="search-box"><span>⌕</span><input id="glossary-search" placeholder="'+(language==='ar'?'ابحث عن كلمة أو مصطلح...':'Search a word or term...')+'" value="'+escapeHtml(glossarySearch)+'"></label></div>'+
  '<div class="glossary-categories">'+categories.map(cat=>'<button class="glossary-chip '+(glossaryCategory===cat?'active':'')+'" data-glossary-category="'+cat+'">'+labels[cat][language]+'</button>').join('')+'</div>'+
- '<div class="glossary-results-head"><h2>'+(language==='ar'?'المصطلحات':'Terms')+'</h2><span>'+items.length+' '+(language==='ar'?'نتيجة':'results')+'</span></div>'+
- '<div class="glossary-grid">'+(items.map(item=>'<article class="glossary-card"><div class="glossary-card-top"><span class="glossary-category">'+labels[item.category][language]+'</span><span class="glossary-letter">'+item.term.charAt(0)+'</span></div><h3>'+escapeHtml(item.term)+'</h3><b class="glossary-translation">'+escapeHtml(item.ar)+'</b><p>'+escapeHtml(language==='ar'?item.definitionAr:item.definitionEn)+'</p><div class="glossary-example"><small>'+(language==='ar'?'مثال':'Example')+'</small><span dir="ltr">'+escapeHtml(item.example)+'</span></div></article>').join('')||'<div class="empty-state">'+(language==='ar'?'لم نعثر على مصطلح مطابق.':'No matching terms found.')+'</div>')+'</div></section>';
+ '<div class="glossary-results-head"><h2>'+(language==='ar'?'الكلمات':'Words')+'</h2><span>'+items.length+' '+(language==='ar'?'نتيجة':'results')+'</span></div>'+
+ '<div class="glossary-grid">'+(pageItems.map(item=>'<article class="glossary-card"><div class="glossary-card-top"><span class="glossary-category">'+labels[item.category][language]+'</span><span class="glossary-letter">'+item.term.charAt(0)+'</span></div><h3>'+escapeHtml(item.term)+'</h3><b class="glossary-translation">'+escapeHtml(item.ar)+'</b><p>'+escapeHtml(language==='ar'?item.definitionAr:item.definitionEn)+'</p><div class="glossary-example"><small>'+(language==='ar'?'مثال':'Example')+'</small><span dir="ltr">'+escapeHtml(item.example)+'</span></div></article>').join('')||'<div class="empty-state">'+(language==='ar'?'لم نعثر على كلمة مطابقة.':'No matching words found.')+'</div>')+'</div>'+
+ '<div class="glossary-pagination"><span>'+(language==='ar'?'عرض':'Showing')+' '+(items.length?glossaryPage*pageSize+1:0)+'–'+Math.min((glossaryPage+1)*pageSize,items.length)+' '+(language==='ar'?'من':'of')+' '+items.length+'</span><div><button type="button" data-glossary-page="prev" '+(glossaryPage===0?'disabled':'')+'>'+(language==='ar'?'السابق':'Previous')+'</button><b>'+(glossaryPage+1)+' / '+pageCount+'</b><button type="button" data-glossary-page="next" '+(glossaryPage>=pageCount-1?'disabled':'')+'>'+(language==='ar'?'التالي':'Next')+'</button></div></div></section>';
 }
 function lessonVideoView(l: Lesson) {
   const words = l.words;
@@ -255,8 +261,9 @@ function bindEvents() {
   document.querySelector('#jump-lessons')?.addEventListener('click',()=>document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'}));
   document.querySelector('#back-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();});
   document.querySelectorAll<HTMLElement>('[data-open]').forEach(el=>el.addEventListener('click',()=>openLesson(Number(el.dataset.open))));
-  document.querySelector('#glossary-search')?.addEventListener('input',e=>{glossarySearch=(e.target as HTMLInputElement).value;render();const input=document.querySelector<HTMLInputElement>('#glossary-search');input?.focus();input?.setSelectionRange(glossarySearch.length,glossarySearch.length);});
-  document.querySelectorAll<HTMLButtonElement>('[data-glossary-category]').forEach(el=>el.addEventListener('click',()=>{glossaryCategory=el.dataset.glossaryCategory||'All';render();}));
+  document.querySelector('#glossary-search')?.addEventListener('input',e=>{glossarySearch=(e.target as HTMLInputElement).value;glossaryPage=0;render();const input=document.querySelector<HTMLInputElement>('#glossary-search');input?.focus();input?.setSelectionRange(glossarySearch.length,glossarySearch.length);});
+  document.querySelectorAll<HTMLButtonElement>('[data-glossary-category]').forEach(el=>el.addEventListener('click',()=>{glossaryCategory=el.dataset.glossaryCategory||'All';glossaryPage=0;render();}));
+  document.querySelectorAll<HTMLButtonElement>('[data-glossary-page]').forEach(el=>el.addEventListener('click',()=>{glossaryPage=Math.max(0,Math.min(Math.ceil(glossary.length/40)-1,glossaryPage+(el.dataset.glossaryPage==='next'?1:-1)));render();document.querySelector('.glossary-results-head')?.scrollIntoView({behavior:'smooth',block:'start'});}));
   document.querySelector('#lesson-search')?.addEventListener('input',e=>{searchTerm=(e.target as HTMLInputElement).value;const pos=(e.target as HTMLInputElement).selectionStart;render();const input=document.querySelector<HTMLInputElement>('#lesson-search');input?.focus();input?.setSelectionRange(pos,pos);});
   document.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.question||'';if(!key||checkedAnswers.has(key))return;selectedAnswers[key]=el.dataset.choice||'';saveQuizProgress();render();}));
   document.querySelectorAll<HTMLButtonElement>('[data-check-question]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.checkQuestion||'';if(!key||!selectedAnswers[key]||checkedAnswers.has(key))return;const [lessonId,index]=key.split('-').map(Number);const lesson=lessons.find(l=>l.id===lessonId);const questions=unitReviewQuestionBanks[lessonId]||(lessonId===15?unitOneReviewQuestions:[{answer:lesson?.answer},...(extraQuizQuestions[lessonId]||[])]);const q=questions[index];checkedAnswers.add(key);saveQuizProgress();saveLearningActivity();render();}));
