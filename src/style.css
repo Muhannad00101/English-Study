@@ -427,3 +427,14 @@ html[data-theme="dark"] .suggestion-label{color:#c4cede}
 @media(max-width:700px){.motion-lesson{padding:12px;border-radius:15px}.motion-stage{height:300px}.motion-scene{padding:34px 5%}.motion-words{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(390px,100%)}.motion-word{padding:10px 6px}.motion-word b{font-size:14px}.motion-word span{font-size:11px}.motion-word small{font-size:9px}.motion-match{gap:9px}.motion-match-card{padding:15px 8px}.motion-example{padding:12px}.motion-example p{font-size:12px}.motion-topline{align-items:flex-start;flex-direction:column;gap:6px}.motion-caption{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.motion-scene{animation:none;opacity:1;position:relative;display:none}.motion-scene.scene-one{display:flex}.motion-progress span,.motion-orbit,.motion-glow,.motion-word,.motion-title-mark span,.motion-match-arrow{animation:none}}
 html[data-theme="dark"] .motion-lesson{background:#111a2b}
+
+/* Lesson voice narration controls */
+.motion-audio-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.motion-audio-button,.motion-audio-stop{border:0;border-radius:9px;padding:9px 13px;font:600 12px 'IBM Plex Sans Arabic';cursor:pointer}
+.motion-audio-button{background:#7564d7;color:#fff}
+.motion-audio-stop{background:#eef0f6;color:#526078}
+.motion-audio-status{font-size:11px;color:#8994a5}
+.motion-caption{gap:12px;flex-wrap:wrap}
+html[data-theme="dark"] .motion-audio-stop{background:#29364b;color:#e0e7f2}
+html[data-theme="dark"] .motion-audio-status{color:#a6b2c6}
+@media(max-width:600px){.motion-audio-controls{width:100%}.motion-audio-status{width:100%}.motion-audio-button,.motion-audio-stop{flex:1}}
