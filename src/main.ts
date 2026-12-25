@@ -130,23 +130,25 @@ function dictionaryView(){
 }
 function lessonVideoView(l: Lesson) {
   const words = l.words.slice(0, 4);
-  const wordCards = words.map((w, i) => `<div class="motion-word motion-word-${i+1}"><b>${escapeHtml(w.en)}</b><span>${escapeHtml(w.ar)}</span><small>${escapeHtml(w.sound)}</small></div>`).join("");
+  const wordCards = words.map((w, i) => `<div class="explain-word explain-word-${i+1}"><span class="explain-word-icon">${["A","B","C","D"][i]}</span><div><b>${escapeHtml(w.en)}</b><small>${escapeHtml(w.ar)}</small></div><em>${escapeHtml(w.sound)}</em></div>`).join("");
   const focus = words[0] || {en:l.en,ar:l.title,sound:""};
   const second = words[1] || focus;
-  const example = l.practice.length > 110 ? l.practice.slice(0,107)+"…" : l.practice;
-  return `<article class="motion-lesson" aria-label="شرح مرئي متحرك لدرس ${escapeAttr(l.title)}">
-    <div class="motion-topline"><span class="motion-kicker"><i></i> M-LINGO · VISUAL LESSON</span><span class="motion-duration">شرح تفاعلي قصير</span></div>
-    <div class="motion-stage">
-      <div class="motion-orbit orbit-one"></div><div class="motion-orbit orbit-two"></div><div class="motion-glow"></div>
-      <div class="motion-scenes">
-        <section class="motion-scene scene-one"><span class="motion-step">01 / INTRO</span><div class="motion-overline">LET'S LEARN ENGLISH</div><h2>${escapeHtml(l.title)}</h2><p>${escapeHtml(l.en)}</p><div class="motion-title-mark"><span></span><span></span><span></span></div><small>فكرة الدرس في دقائق</small></section>
-        <section class="motion-scene scene-two"><span class="motion-step">02 / VOCABULARY</span><div class="motion-overline">WORDS TO REMEMBER</div><h2>كلمات أساسية</h2><div class="motion-words">${wordCards}</div></section>
-        <section class="motion-scene scene-three"><span class="motion-step">03 / UNDERSTAND</span><div class="motion-overline">SEE THE DIFFERENCE</div><h2>اربط الكلمة بمعناها</h2><div class="motion-match"><div class="motion-match-card"><small>ENGLISH</small><b>${escapeHtml(focus.en)}</b></div><div class="motion-match-arrow">↔</div><div class="motion-match-card match-ar"><small>العربية</small><b>${escapeHtml(focus.ar)}</b></div></div><p class="motion-sound">النطق التقريبي: <strong>${escapeHtml(focus.sound)}</strong></p></section>
-        <section class="motion-scene scene-four"><span class="motion-step">04 / PRACTICE</span><div class="motion-overline">YOUR TURN</div><h2>جرّب بنفسك</h2><div class="motion-example"><span>تطبيق الدرس</span><p>${escapeHtml(example)}</p></div><div class="motion-recap"><b>${escapeHtml(focus.en)}</b><span>+</span><b>${escapeHtml(second.en)}</b></div><small>أكمل التدريب والأسئلة بالأسفل</small></section>
+  const third = words[2] || second;
+  const example = l.practice.length > 125 ? l.practice.slice(0,122)+"…" : l.practice;
+  const visual = ["✦","Aa","↗","✓"][l.id % 4];
+  return `<article class="explainer-lesson" aria-label="أنيميشن توضيحي لدرس ${escapeAttr(l.title)}">
+    <div class="explainer-header"><span class="explainer-label"><i></i> M-LINGO · EXPLAINER ANIMATION</span><span class="explainer-duration">شرح بصري توضيحي</span></div>
+    <div class="explainer-stage">
+      <div class="explainer-grid-bg"></div><div class="explainer-orbit"></div>
+      <div class="explainer-scenes">
+        <section class="explainer-scene explain-intro"><span class="explain-step">01 <b>الفكرة الرئيسية</b></span><div class="explain-intro-art"><span class="explain-art-ring"></span><span class="explain-art-symbol">${visual}</span><span class="explain-art-dot dot-a"></span><span class="explain-art-dot dot-b"></span></div><div class="explain-copy"><small>LET'S UNDERSTAND</small><h2>${escapeHtml(l.title)}</h2><p>${escapeHtml(l.description)}</p></div></section>
+        <section class="explainer-scene explain-vocabulary"><span class="explain-step">02 <b>المفردات الأساسية</b></span><div class="explain-copy"><small>KEY VOCABULARY</small><h2>شاهد الكلمة وافهم معناها</h2></div><div class="explain-word-list">${wordCards}</div></section>
+        <section class="explainer-scene explain-connection"><span class="explain-step">03 <b>اربط المعنى</b></span><div class="explain-copy"><small>CONNECT THE MEANING</small><h2>من الكلمة إلى معناها</h2><p>لاحظ كيف ترتبط الكلمة الإنجليزية بمعناها ونطقها.</p></div><div class="explain-flow"><div class="explain-node"><small>ENGLISH</small><b>${escapeHtml(focus.en)}</b></div><span class="explain-flow-arrow">→</span><div class="explain-node explain-node-ar"><small>المعنى بالعربية</small><b>${escapeHtml(focus.ar)}</b></div></div><div class="explain-pronounce">النطق التقريبي <strong>${escapeHtml(focus.sound)}</strong></div></section>
+        <section class="explainer-scene explain-practice"><span class="explain-step">04 <b>التطبيق</b></span><div class="explain-copy"><small>PUT IT INTO PRACTICE</small><h2>الآن جرّب بنفسك</h2><p>استخدم ما تعلمته في المثال التالي.</p></div><div class="explain-example"><span>تدريب الدرس</span><p>${escapeHtml(example)}</p></div><div class="explain-recap"><span>✓</span><b>${escapeHtml(focus.en)}</b><i>+</i><b>${escapeHtml(second.en)}</b><i>+</i><b>${escapeHtml(third.en)}</b></div><small class="explain-finish">أكمل التدريب والأسئلة بالأسفل</small></section>
       </div>
-      <div class="motion-progress"><span></span></div><div class="motion-play-mark">ML<span>•</span></div>
+      <div class="explainer-timeline"><span></span></div><div class="explainer-watermark">M-LINGO <b>•</b></div>
     </div>
-    <div class="motion-caption"><span>شرح مرئي متحرك من إعداد M-Lingo</span></div>
+    <div class="explainer-caption"><span>شرح توضيحي متحرك من إعداد M-Lingo</span><span>بدون تعليق صوتي</span></div>
   </article>`;
 }
 function lessonView(l: Lesson) {
