@@ -272,8 +272,8 @@ function bindEvents() {
       const result=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(typeof result.error==='string'?result.error:'تعذّر إرسال الاقتراح.');
       form.reset();status.textContent='شكراً لك! وصل اقتراحك بنجاح.';
-    }catch{
-      status.textContent='تعذّر الإرسال حالياً. حاول مرة أخرى لاحقاً.';
+    }catch(error){
+      status.textContent=error instanceof Error?error.message:'تعذّر الإرسال حالياً. حاول مرة أخرى لاحقاً.';
     }finally{submit.disabled=false;}
   });
   document.querySelector("#theme-toggle")?.addEventListener("click",()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,theme);render();});
