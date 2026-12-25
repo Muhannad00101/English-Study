@@ -608,3 +608,18 @@ html[data-theme="dark"] .explainer-lesson{background:linear-gradient(145deg,#050
 .quiz-result-score{margin:10px 0;font-size:2.4rem;font-weight:800;color:var(--primary)}
 .quiz-result-score span{font-size:1.5rem;opacity:.65}
 .quiz-result p{margin:0;color:var(--muted)}
+
+
+/* Quiz results: keep answer review and score as separate, readable sections */
+.quiz-result{display:block;text-align:right}
+.quiz-result-review{display:grid;gap:9px}
+.quiz-result-review h3{margin:0 0 5px;font-size:17px}
+.quiz-result-answer{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;line-height:1.8}
+.quiz-result-answer.answer-correct{color:#25845f;background:#effaf4;border-color:#ccebd9}
+.quiz-result-answer.answer-wrong{color:#a8444b;background:#fff4f4;border-color:#f0d4d6}
+.quiz-result-scorecard{margin-top:17px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+.quiz-result-scorecard>strong{display:block;font-size:1.1rem}
+.quiz-result-score{color:var(--purple)}
+html[data-theme="dark"] .quiz-result-answer.answer-correct{color:#a0e6c2;background:#10271f;border-color:#285640}
+html[data-theme="dark"] .quiz-result-answer.answer-wrong{color:#ffc0c5;background:#2b171b;border-color:#63323a}
+html[data-theme="dark"] .quiz-result-scorecard{border-color:#303030}
