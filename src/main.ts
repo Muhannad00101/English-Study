@@ -36,6 +36,22 @@ const THEME_KEY = "english-study-theme-v1";
 let theme: "light" | "dark" = (localStorage.getItem(THEME_KEY) as "light" | "dark") || "light";
 function applyTheme() { document.documentElement.dataset.theme = theme; }
 
+function playQuizSound(correct: boolean) {
+  try {
+    const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+    const ctx = new AudioContextClass(); const now = ctx.currentTime;
+    const notes = correct ? [660,880] : [220,165];
+    notes.forEach((frequency,index)=>{
+      const osc=ctx.createOscillator(); const gain=ctx.createGain(); osc.type='sine';
+      osc.frequency.setValueAtTime(frequency,now+index*0.13);
+      gain.gain.setValueAtTime(0.0001,now+index*0.13);
+      gain.gain.exponentialRampToValueAtTime(0.15,now+index*0.13+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+index*0.13+0.19);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(now+index*0.13); osc.stop(now+index*0.13+0.2);
+    });
+    window.setTimeout(()=>ctx.close(),600);
+  } catch { /* Sound is optional; text feedback remains available. */ }
+}
 function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); }
 function progressPercent() { return Math.round((completed.size / lessons.length) * 100); }
 function render() {
@@ -66,30 +82,22 @@ function homeView(filtered: Lesson[]) {
   <section class="lesson-section" id="lesson-list"><div class="section-title"><div><span class="eyebrow dark">A0 · BEGINNER</span><h2>الدروس التأسيسية</h2><p>اختر درساً للبدء أو تابع من حيث توقفت.</p></div><label class="search-box"><span>⌕</span><input id="lesson-search" placeholder="ابحث عن درس..." value="${escapeHtml(searchTerm)}" /></label></div>
   <div class="lesson-grid">${filtered.map(l=>`<article class="lesson-card ${completed.has(l.id)?'is-complete':''}"><div class="lesson-card-head"><span class="lesson-number">${String(l.id).padStart(2,'0')}</span><span class="lesson-duration">${l.duration}</span></div><span class="lesson-group">${l.group}</span><h3>${l.title}</h3><p class="lesson-en">${l.en}</p><p class="lesson-desc">${l.description}</p><button class="lesson-open" data-open="${l.id}">${completed.has(l.id)?'مراجعة الدرس':'ابدأ الدرس'} <span>←</span></button>${completed.has(l.id)?'<span class="done-mark">✓ مكتمل</span>':''}</article>`).join('') || '<div class="empty-state">لا توجد دروس تطابق بحثك.</div>'}</div></section>`;
 }
-const lessonSummaries: Record<number,string> = {
-1:"The English alphabet has 26 letters. Learn uppercase and lowercase forms. <span>تتكون الأبجدية الإنجليزية من 26 حرفاً ولكل حرف شكل كبير وصغير.</span>",
-2:"A letter name can differ from its sound. Practise vowel and consonant sounds. <span>قد يختلف اسم الحرف عن صوته؛ تدرب على أصوات الحروف.</span>",
-3:"Use Hello and Good morning to greet people. Reply politely. <span>استخدم التحيات المناسبة وابدأ المحادثة بأدب.</span>",
-4:"Introduce yourself with My name is and I am from. Ask How are you? <span>عرّف باسمك وبلدك واسأل عن الحال.</span>",
-5:"Ask How do you spell your name? Then say each letter clearly. <span>اسأل عن تهجئة الاسم وانطق الحروف بوضوح.</span>",
-6:"Listen first, then repeat words slowly and clearly. <span>استمع أولاً ثم كرر الكلمات ببطء ووضوح.</span>",
-7:"Read short familiar words by connecting letters to their sounds. <span>اقرأ كلمات قصيرة واربط الحروف بأصواتها.</span>",
-8:"Learn numbers from one to one hundred for everyday information. <span>تعلم الأرقام من واحد إلى مئة لاستخدامها يومياً.</span>",
-9:"Learn the seven days of the week and use on with a day. <span>احفظ أيام الأسبوع واستخدم on قبل اليوم.</span>",
-10:"Learn the twelve months in order and use them for dates. <span>احفظ الأشهر الاثني عشر واستخدمها لذكر التواريخ.</span>",
-11:"Learn family words such as mother, father, brother, and sister. <span>تعلم أسماء أفراد العائلة واستخدمها في جمل.</span>",
-12:"Learn job names and ask What do you do? <span>تعلم أسماء الوظائف واسأل عن مهنة الشخص.</span>",
-13:"Learn the difference between a country and a nationality. <span>تعرف على الفرق بين اسم الدولة والجنسية.</span>",
-14:"Learn everyday objects and use I have to say what you own. <span>تعلم أسماء الأشياء واستخدم I have للتعبير عما تملك.</span>",
-15:"Review letters, greetings, introductions, numbers, and basic vocabulary. <span>راجع الحروف والتحيات والتعارف والأرقام والمفردات.</span>"
-};
+const lessonVideoIds: Record<number,string> = {1:"J_wyDLbCvjk",2:"fdRmGvmeY1U",3:"I_tRSrPru94",4:"31y2Bq1RYQA",5:"G0qA2gHT0NA",6:"fdRmGvmeY1U",7:"J_wyDLbCvjk",8:"dNP6L6y7ZEM",9:"V39bKNRCV0g",10:"V39bKNRCV0g",11:"v9EU41cuhHY",12:"UiVoRIrdx8U",13:"31y2Bq1RYQA",14:"5oEhOwtp_nU",15:"V39bKNRCV0g"};
+const lessonVideoTitles: Record<number,string> = {1:"Learn The Letters and Their Sounds – Jack Hartmann",2:"Improve your pronunciation – BBC Learning English",3:"How to introduce yourself – BBC Learning English",4:"Saying where you're from – BBC Learning English",5:"What's Your Name? A1 Listening Practice – Peach Teach English",6:"Improve your pronunciation – BBC Learning English",7:"Learn The Letters and Their Sounds – Jack Hartmann",8:"Numbers 1–100 with Pronunciation – Woodward English",9:"Days of the Week – Shaw English Online",10:"Months of the Year – Shaw English Online",11:"How to describe your family – BBC Learning English",12:"Jobs: 10 Easy English Words – BBC Learning English",13:"Saying where you're from – BBC Learning English",14:"Everyday objects: 10 Easy English Words – BBC Learning English",15:"Basic English – Grammar Course for Beginners – Shaw English Online"};
+const lessonVideoSources: Record<number,string> = {1:"Jack Hartmann Kids Music Channel",2:"BBC Learning English",3:"BBC Learning English",4:"BBC Learning English",5:"Peach Teach English",6:"BBC Learning English",7:"Jack Hartmann Kids Music Channel",8:"Woodward English",9:"Shaw English Online",10:"Shaw English Online",11:"BBC Learning English",12:"BBC Learning English",13:"BBC Learning English",14:"BBC Learning English",15:"Shaw English Online"};
+function lessonVideoView(l: Lesson) {
+  const start = l.id===9 ? 11666 : l.id===10 ? 12324 : 0;
+  const id = lessonVideoIds[l.id];
+  const url = "https://www.youtube.com/watch?v="+id+(start ? "&t="+start+"s" : "");
+  return `<article class="video-panel"><div class="video-panel-heading"><div><span class="eyebrow dark">WATCH & LEARN</span><h2>فيديو الدرس</h2><p>\${lessonVideoTitles[l.id]}</p></div><span class="video-live">مصدر تعليمي موثوق</span></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/\${id}?rel=0&modestbranding=1&start=\${start}" title="\${escapeAttr(lessonVideoTitles[l.id])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-attribution"><span>المصدر: \${lessonVideoSources[l.id]}</span><a href="\${url}" target="_blank" rel="noopener noreferrer">فتح الفيديو على YouTube ↗</a></div></article>`;
+}
 function lessonView(l: Lesson) {
   return `<section class="lesson-detail"><button class="back-button" id="back-home">→ العودة إلى الدروس</button><div class="detail-heading"><div><span class="eyebrow dark">LESSON ${String(l.id).padStart(2,'0')} · A0 BEGINNER</span><h1>${l.title}</h1><p class="english-title">${l.en} <span>· ${l.duration}</span></p></div><span class="detail-status ${completed.has(l.id)?'finished':''}">${completed.has(l.id)?'✓ مكتمل':'درس جديد'}</span></div>
-  <article class="content-panel lesson-summary"><span class="eyebrow dark">QUICK LESSON SUMMARY</span><h2>ملخص الدرس</h2><p>${lessonSummaries[l.id]}</p></article>
+  ${lessonVideoView(l)}
   <div class="detail-layout"><div class="detail-main"><article class="content-panel"><h2>عن الدرس</h2><p>${l.description}</p><h3>ماذا ستتعلم؟</h3><ul class="goal-list">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></article>
   <article class="content-panel"><h2>المفردات الأساسية</h2><div class="vocab-grid">${l.words.map(w=>`<div class="vocab-item"><b>${w.en}</b><span>${w.ar}</span><small>النطق التقريبي: ${w.sound}</small></div>`).join('')}</div><p class="pronunciation-note">النطق المكتوب بالعربية تقريبي للمساعدة، والأفضل الاستماع إلى النطق الأصلي.</p></article>
   <article class="content-panel practice-panel"><h2>تدرّب بنفسك</h2><p>${l.practice}</p></article>
-  <article class="content-panel quiz-panel"><span class="eyebrow dark">QUICK CHECK</span><h2>اختبر فهمك</h2><p class="quiz-question">${l.question}</p><div class="quiz-options">${l.choices.map(c=>`<button class="quiz-option ${selectedAnswer===c?'chosen':''} ${answerChecked&&c===l.answer?'correct':''} ${answerChecked&&selectedAnswer===c&&c!==l.answer?'incorrect':''}" data-choice="${escapeAttr(c)}">${c}</button>`).join('')}</div><div class="quiz-footer"><button class="secondary-button" id="check-answer" ${selectedAnswer?'':'disabled'}>تحقق من الإجابة</button><span class="quiz-feedback">${answerChecked?(selectedAnswer===l.answer?'أحسنت! إجابة صحيحة.':'حاول مرة أخرى. الإجابة الصحيحة: '+l.answer):''}</span></div></article></div>
+  <article class="content-panel quiz-panel"><span class="eyebrow dark">QUICK CHECK</span><h2>اختبر فهمك</h2><p class="quiz-question">${l.question}</p><div class="quiz-options">${l.choices.map(c=>`<button class="quiz-option ${selectedAnswer===c?'chosen':''} ${answerChecked&&c===l.answer?'correct':''} ${answerChecked&&selectedAnswer===c&&c!==l.answer?'incorrect':''}" data-choice="${escapeAttr(c)}" ${answerChecked ? "disabled aria-disabled=\"true\"" : ""}>${c}</button>`).join('')}</div><div class="quiz-footer"><button class="secondary-button" id="check-answer" ${selectedAnswer?'':'disabled'}>تحقق من الإجابة</button><span class="quiz-feedback">${answerChecked?(selectedAnswer===l.answer?'أحسنت! إجابة صحيحة.':'حاول مرة أخرى. الإجابة الصحيحة: '+l.answer):''}</span></div></article></div>
   <aside class="detail-aside"><div class="completion-panel"><h3>إنهاء الدرس</h3><p>بعد قراءة الملخص وإكمال التدريب، علّم الدرس كمكتمل لحفظ تقدمك.</p><button class="complete-button" id="mark-complete">${completed.has(l.id)?'إلغاء إكمال الدرس':'✓ إكمال الدرس'}</button></div><div class="next-panel"><small>الدرس التالي</small><b>${lessons.find(x=>x.id===l.id+1)?.title || 'انتهت الوحدة'}</b><button id="next-lesson" ${l.id===lessons.length?'disabled':''}>التالي ←</button></div></aside></div></section>`;
 }
 function bindEvents() {
@@ -100,8 +108,8 @@ function bindEvents() {
   document.querySelector('#back-home')?.addEventListener('click',()=>{activeLesson=null;selectedAnswer='';answerChecked=false;render();});
   document.querySelectorAll<HTMLElement>('[data-open]').forEach(el=>el.addEventListener('click',()=>{activeLesson=Number(el.dataset.open);selectedAnswer='';answerChecked=false;render();window.scrollTo({top:0,behavior:'smooth'});}));
   document.querySelector('#lesson-search')?.addEventListener('input',e=>{searchTerm=(e.target as HTMLInputElement).value;const pos=(e.target as HTMLInputElement).selectionStart;render();const input=document.querySelector<HTMLInputElement>('#lesson-search');input?.focus();input?.setSelectionRange(pos,pos);});
-  document.querySelectorAll<HTMLElement>('[data-choice]').forEach(el=>el.addEventListener('click',()=>{selectedAnswer=el.dataset.choice||'';answerChecked=false;render();}));
-  document.querySelector('#check-answer')?.addEventListener('click',()=>{answerChecked=true;render();});
+  document.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(el=>el.addEventListener('click',()=>{if(answerChecked)return;selectedAnswer=el.dataset.choice||'';answerChecked=false;render();}));
+  document.querySelector('#check-answer')?.addEventListener('click',()=>{if(!selectedAnswer||answerChecked)return;answerChecked=true;const current=lessons.find(l=>l.id===activeLesson);playQuizSound(selectedAnswer===current?.answer);render();});
   document.querySelector('#mark-complete')?.addEventListener('click',()=>{if(activeLesson===null)return;if(completed.has(activeLesson))completed.delete(activeLesson);else completed.add(activeLesson);saveProgress();render();});
   document.querySelector('#next-lesson')?.addEventListener('click',()=>{if(activeLesson!==null&&activeLesson<lessons.length){activeLesson++;selectedAnswer='';answerChecked=false;render();window.scrollTo({top:0,behavior:'smooth'});}});
 }
