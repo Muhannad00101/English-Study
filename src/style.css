@@ -498,3 +498,66 @@ html[data-theme="dark"] .glossary-results-head span{color:#a3a3a3}
  .glossary-chip{padding:8px 11px}
  .sidebar .nav-button:not(.selected){display:flex}
 }
+
+
+/* ===== M-Lingo Explainer Animation lesson style ===== */
+.explainer-lesson{--ex-purple:#9b8bff;--ex-cyan:#6bd5d6;position:relative;margin:0 0 20px;padding:18px;border:1px solid #29243d;border-radius:20px;background:linear-gradient(145deg,#09090d,#111020 72%,#101b27);color:#f7f6ff;overflow:hidden;box-shadow:0 16px 44px rgba(20,14,48,.16)}
+.explainer-header,.explainer-caption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.explainer-label{display:flex;align-items:center;gap:9px;color:#c8c0ff;font-size:10px;font-weight:800;letter-spacing:1.2px}
+.explainer-label i{width:8px;height:8px;border-radius:50%;background:#70d7c1;box-shadow:0 0 12px #70d7c1}
+.explainer-duration,.explainer-caption{font-size:11px;color:#9ea2b8}
+.explainer-stage{height:390px;position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(167,151,255,.13);border-radius:16px;margin-top:14px;background:radial-gradient(ellipse at 50% 45%,#242044 0%,#151526 48%,#0b101a 100%)}
+.explainer-grid-bg{position:absolute;inset:0;z-index:-2;opacity:.18;background-image:linear-gradient(rgba(173,164,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(173,164,255,.15) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.explainer-orbit{position:absolute;width:390px;height:390px;left:50%;top:50%;border:1px solid rgba(168,155,255,.12);border-radius:50%;transform:translate(-50%,-50%);z-index:-1;animation:exOrbit 32s linear infinite}
+.explainer-scenes{position:absolute;inset:0}
+.explainer-scene{position:absolute;inset:0;padding:25px 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;animation:exScene 28s infinite}
+.explain-intro{animation-delay:0s}.explain-vocabulary{animation-delay:-7s}.explain-connection{animation-delay:-14s}.explain-practice{animation-delay:-21s}
+.explain-step{position:absolute;top:17px;right:20px;display:flex;align-items:center;gap:9px;color:#8e8ba9;font-size:10px;letter-spacing:1px;font-weight:800}
+.explain-step b{color:#c5bdff;letter-spacing:0;font-size:11px}
+.explain-copy{max-width:690px;position:relative;z-index:2}
+.explain-copy>small{display:block;margin-bottom:8px;color:#a99bff;font-size:9px;font-weight:800;letter-spacing:2.5px}
+.explain-copy h2{margin:0 0 9px;color:#fff;font-size:clamp(20px,3vw,29px);font-weight:800}
+.explain-copy p{max-width:650px;margin:0 auto;color:#b9bfd2;font-size:13px;line-height:1.9}
+.explain-intro{display:grid;grid-template-columns:minmax(130px,.75fr) minmax(0,1.4fr);gap:30px;align-content:center;text-align:right}
+.explain-intro .explain-step{grid-column:1/-1}
+.explain-intro .explain-copy{grid-column:2;grid-row:2;text-align:right}
+.explain-intro-art{grid-column:1;grid-row:2;position:relative;width:170px;height:170px;display:grid;place-items:center;justify-self:center}
+.explain-art-ring{position:absolute;inset:9px;border:1px solid rgba(170,155,255,.5);border-radius:34px;transform:rotate(45deg);animation:exArt 8s ease-in-out infinite}
+.explain-art-symbol{width:105px;height:105px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#7664d8,#34315e);box-shadow:0 15px 40px #6c5bd455;color:#fff;font-size:46px;font-weight:800;animation:exFloat 3s ease-in-out infinite}
+.explain-art-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--ex-cyan);box-shadow:0 0 18px var(--ex-cyan)}
+.dot-a{top:8px;right:22px}.dot-b{bottom:12px;left:18px;background:#b5a5ff;box-shadow:0 0 18px #b5a5ff}
+.explain-word-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(620px,100%);margin-top:18px}
+.explain-word{min-width:0;display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid rgba(170,160,255,.23);border-radius:13px;background:linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,.025));text-align:left;animation:exWord 3s ease-in-out infinite}
+.explain-word-2{animation-delay:.2s}.explain-word-3{animation-delay:.4s}.explain-word-4{animation-delay:.6s}
+.explain-word-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#7667d8;color:white;font:800 13px Manrope}
+.explain-word>div{display:grid;gap:3px;min-width:0;flex:1}
+.explain-word b{font:800 14px Manrope;color:#fff;overflow-wrap:anywhere}
+.explain-word small{color:#c0b7ff;font-size:11px}
+.explain-word em{font-style:normal;color:#83d9d9;font-size:10px;white-space:nowrap}
+.explain-connection .explain-flow{display:flex;align-items:center;justify-content:center;gap:18px;width:min(580px,100%);margin:24px 0 12px}
+.explain-node{flex:1;max-width:230px;min-width:0;padding:19px 12px;border:1px solid rgba(169,151,255,.38);border-radius:15px;background:rgba(255,255,255,.055);display:grid;gap:8px;animation:exFloat 3.5s ease-in-out infinite}
+.explain-node small{color:#a99bff;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.explain-node b{color:#fff;font:800 clamp(15px,2.5vw,22px) Manrope;overflow-wrap:anywhere}
+.explain-node-ar{border-color:rgba(107,213,214,.38);animation-delay:.4s}
+.explain-node-ar small{color:#78d7d7}
+.explain-flow-arrow{color:var(--ex-cyan);font-size:26px;animation:exArrow 1.5s ease-in-out infinite}
+.explain-pronounce{color:#aab5ca;font-size:12px}.explain-pronounce strong{margin-right:6px;color:#80dada}
+.explain-example{width:min(620px,100%);margin:17px 0 12px;padding:17px 20px;border:1px solid rgba(173,160,255,.24);border-radius:14px;background:rgba(255,255,255,.06);text-align:right}
+.explain-example span{display:block;margin-bottom:6px;color:#aa9cff;font-size:10px;font-weight:800}
+.explain-example p{margin:0;color:#f1efff;font-size:14px;line-height:1.9}
+.explain-recap{display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap;color:#c7c1ff}
+.explain-recap>span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#3d9f87;color:white}
+.explain-recap b{color:#fff;font:700 12px Manrope}
+.explain-recap i{font-style:normal;color:#79d8d7}
+.explain-finish{margin-top:9px;color:#9da8bd;font-size:10px}
+.explainer-timeline{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.09)}
+.explainer-timeline span{display:block;width:0;height:100%;background:linear-gradient(90deg,#6bd5d6,#a99bff);animation:exTimeline 28s linear infinite}
+.explainer-watermark{position:absolute;bottom:12px;right:16px;color:#8790aa;font:800 9px Manrope;letter-spacing:1.5px}
+.explainer-watermark b{color:#7bd9d7}
+.explainer-caption{padding:12px 2px 0}
+.explainer-caption span:first-child{color:#b9adff}
+@keyframes exScene{0%,2%{opacity:0;transform:translateY(14px)}5%,21%{opacity:1;transform:translateY(0)}24%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes exTimeline{to{width:100%}}@keyframes exOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes exArt{50%{transform:rotate(90deg) scale(1.06)}}@keyframes exFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes exWord{0%,100%{transform:translateY(0);border-color:rgba(170,160,255,.23)}50%{transform:translateY(-4px);border-color:rgba(107,213,214,.5)}}@keyframes exArrow{50%{transform:translateX(5px);opacity:.65}}
+@media(max-width:700px){.explainer-lesson{padding:12px;border-radius:15px}.explainer-stage{height:370px}.explainer-scene{padding:34px 5%}.explainer-header{align-items:flex-start;flex-direction:column;gap:6px}.explainer-caption{font-size:10px}.explain-intro{grid-template-columns:1fr;gap:8px;text-align:center}.explain-intro .explain-step{grid-column:1}.explain-intro .explain-copy{grid-column:1;grid-row:3;text-align:center}.explain-intro-art{grid-column:1;grid-row:2;width:115px;height:115px}.explain-art-symbol{width:72px;height:72px;border-radius:20px;font-size:32px}.explain-art-ring{inset:8px}.explain-copy p{font-size:11px;line-height:1.7}.explain-word-list{gap:7px;margin-top:13px}.explain-word{padding:9px 7px;gap:7px}.explain-word-icon{width:28px;height:28px;flex-basis:28px;font-size:11px}.explain-word b{font-size:12px}.explain-word small{font-size:10px}.explain-word em{font-size:9px}.explain-connection .explain-flow{gap:8px;margin:18px 0 10px}.explain-node{padding:14px 7px}.explain-node b{font-size:14px}.explain-flow-arrow{font-size:20px}.explain-example{padding:13px;margin:13px 0 10px}.explain-example p{font-size:12px}.explain-recap{gap:7px}.explain-recap b{font-size:10px}.explain-step{right:13px}.explainer-watermark{right:12px}}
+@media(prefers-reduced-motion:reduce){.explainer-scene{animation:none;opacity:0}.explainer-scene.explain-intro{opacity:1}.explainer-timeline span,.explainer-orbit,.explain-art-ring,.explain-art-symbol,.explain-word,.explain-node,.explain-flow-arrow{animation:none}}
+html[data-theme="dark"] .explainer-lesson{background:linear-gradient(145deg,#050505,#101018 72%,#0b1218)}
