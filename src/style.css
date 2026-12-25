@@ -380,3 +380,50 @@ button, input { max-width:100%; }
 html[data-theme="dark"] .contact-section{background:#18243a;border-color:#29364b}
 html[data-theme="dark"] .contact-section textarea{background:#111a2a;border-color:#344158;color:#edf1f8}
 html[data-theme="dark"] .suggestion-label{color:#c4cede}
+
+
+/* ===== English Study animated lesson experience ===== */
+.motion-lesson{--motion-accent:#8c7cf0;--motion-cyan:#66c9d4;background:#111a2b;border:1px solid #283750;border-radius:20px;padding:18px;margin:0 0 18px;overflow:hidden;box-shadow:0 14px 38px rgba(24,34,58,.10);color:#f5f6ff}
+.motion-topline,.motion-caption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.motion-kicker{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#c4baff;display:flex;align-items:center;gap:8px}
+.motion-kicker i{width:7px;height:7px;border-radius:50%;background:#73ddc2;box-shadow:0 0 12px #73ddc2}
+.motion-duration,.motion-caption{font-size:11px;color:#9eabc1}
+.motion-stage{height:330px;position:relative;isolation:isolate;overflow:hidden;border-radius:15px;margin-top:15px;background:radial-gradient(ellipse at 50% 42%,#29345a 0%,#1a2540 42%,#111a2b 100%)}
+.motion-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#7665e5;filter:blur(85px);opacity:.19;left:calc(50% - 140px);top:25px;z-index:-1;animation:motionGlow 8s ease-in-out infinite alternate}
+.motion-orbit{position:absolute;border:1px solid rgba(174,166,255,.15);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
+.orbit-one{width:290px;height:290px;animation:motionOrbit 28s linear infinite}
+.orbit-two{width:410px;height:410px;border-style:dashed;animation:motionOrbit 38s linear infinite reverse}
+.motion-scenes{position:absolute;inset:0}
+.motion-scene{position:absolute;inset:0;padding:38px 7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;animation:motionScene 32s infinite;pointer-events:none}
+.scene-one{animation-delay:0s}.scene-two{animation-delay:8s}.scene-three{animation-delay:16s}.scene-four{animation-delay:24s}
+.motion-step{position:absolute;top:18px;right:20px;font-size:9px;letter-spacing:1.5px;color:#8795b2;font-weight:800}
+.motion-overline{font-size:10px;letter-spacing:3px;color:#9f95f5;font-weight:800;margin-bottom:13px}
+.motion-scene h2{font-size:clamp(22px,4vw,34px);color:#fff;margin:0 0 8px;font-weight:800}
+.motion-scene p{font-size:14px;color:#c0c9dc;margin:0;line-height:1.8}
+.scene-one h2{max-width:650px}
+.scene-one>p{font-size:16px;color:#b8b0ff;letter-spacing:.3px}
+.motion-title-mark{display:flex;gap:6px;margin:22px 0 14px}
+.motion-title-mark span{height:4px;width:28px;border-radius:4px;background:#9c8df6;animation:motionBars 1.4s ease-in-out infinite alternate}
+.motion-title-mark span:nth-child(2){animation-delay:.2s;background:#68cbd3}.motion-title-mark span:nth-child(3){animation-delay:.4s;width:12px}
+.motion-scene>small{font-size:11px;color:#8d9bb5}
+.motion-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(650px,100%);margin-top:17px}
+.motion-word{min-width:0;padding:15px 8px;border:1px solid rgba(178,181,255,.2);border-radius:12px;background:rgba(255,255,255,.055);display:flex;flex-direction:column;gap:5px;animation:motionFloat 3s ease-in-out infinite}
+.motion-word-2{animation-delay:.25s}.motion-word-3{animation-delay:.5s}.motion-word-4{animation-delay:.75s}
+.motion-word b{font-size:clamp(12px,2vw,17px);color:#fff;overflow-wrap:anywhere}.motion-word span{font-size:12px;color:#b7adff}.motion-word small{font-size:10px;color:#91a4bc}
+.motion-match{display:flex;align-items:center;justify-content:center;gap:17px;width:min(570px,100%);margin:20px 0 14px}
+.motion-match-card{flex:1;max-width:220px;padding:19px 12px;border:1px solid rgba(157,145,255,.3);background:rgba(255,255,255,.06);border-radius:14px;display:flex;flex-direction:column;gap:9px}
+.motion-match-card small{font-size:9px;letter-spacing:1.5px;color:#9f95f5}.motion-match-card b{font-size:clamp(16px,3vw,23px);color:#fff;overflow-wrap:anywhere}.match-ar{border-color:rgba(102,201,212,.3)}.match-ar small{color:#72d2d8}
+.motion-match-arrow{font-size:25px;color:#8f85ed;animation:motionPulse 1.6s ease-in-out infinite}
+.motion-scene .motion-sound{font-size:12px;color:#9caac0}.motion-sound strong{color:#70d0d6}
+.motion-example{width:min(580px,100%);padding:15px 18px;border-radius:13px;background:rgba(255,255,255,.065);border:1px solid rgba(177,176,255,.2);margin:14px 0}
+.motion-example span{display:block;color:#a99dfb;font-size:10px;font-weight:800;margin-bottom:6px}.motion-example p{font-size:13px;color:#edf0fb}
+.motion-recap{display:flex;align-items:center;gap:13px;font-size:14px;color:#8f84ed;margin:0 0 12px}.motion-recap b{color:#fff;font-size:13px}
+.motion-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08)}
+.motion-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#67cbd3,#a497ff);animation:motionProgress 32s linear infinite}
+.motion-play-mark{position:absolute;bottom:13px;right:17px;font-size:10px;letter-spacing:1px;color:#8c99b1;font-weight:800}.motion-play-mark span{color:#72d2d8;margin-left:3px}
+.motion-caption{padding:12px 2px 0}.motion-caption b{color:#9f95f5;margin-right:5px}
+@keyframes motionScene{0%,2%{opacity:0;transform:translateY(13px)}5%,21%{opacity:1;transform:translateY(0)}24%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes motionProgress{to{width:100%}}@keyframes motionOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes motionGlow{to{transform:scale(1.25);opacity:.28}}@keyframes motionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes motionBars{to{transform:scaleX(.7);opacity:.65}}@keyframes motionPulse{50%{transform:scale(1.18);opacity:.7}}
+@media(max-width:700px){.motion-lesson{padding:12px;border-radius:15px}.motion-stage{height:300px}.motion-scene{padding:34px 5%}.motion-words{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(390px,100%)}.motion-word{padding:10px 6px}.motion-word b{font-size:14px}.motion-word span{font-size:11px}.motion-word small{font-size:9px}.motion-match{gap:9px}.motion-match-card{padding:15px 8px}.motion-example{padding:12px}.motion-example p{font-size:12px}.motion-topline{align-items:flex-start;flex-direction:column;gap:6px}.motion-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.motion-scene{animation:none;opacity:1;position:relative;display:none}.motion-scene.scene-one{display:flex}.motion-progress span,.motion-orbit,.motion-glow,.motion-word,.motion-title-mark span,.motion-match-arrow{animation:none}}
+html[data-theme="dark"] .motion-lesson{background:#111a2b}
