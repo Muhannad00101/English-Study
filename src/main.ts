@@ -204,8 +204,8 @@ function bindEvents() {
     }finally{submit.disabled=false;}
   });
   document.querySelector("#theme-toggle")?.addEventListener("click",()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,theme);render();});
-  document.querySelector('#nav-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';selectedAnswers={};checkedAnswers.clear();render();});
-  document.querySelector('#nav-lessons')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';selectedAnswers={};checkedAnswers.clear();render();document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'});});
+  document.querySelector('#nav-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();});
+  document.querySelector('#nav-lessons')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'});});
   document.querySelector('#nav-dictionary')?.addEventListener('click',()=>{activeLesson=null;activeSection='dictionary';render();});
   document.querySelector('#nav-saved')?.addEventListener('click',()=>{activeLesson=null;activeSection='saved';render();});
   document.querySelector('#continue-lesson')?.addEventListener('click',()=>openLesson(lastLesson));
@@ -213,7 +213,7 @@ function bindEvents() {
   document.querySelectorAll<HTMLButtonElement>('[data-reset-quiz]').forEach(el=>el.addEventListener('click',()=>{const id=Number(el.dataset.resetQuiz);Object.keys(selectedAnswers).filter(k=>k.startsWith(id+'-')).forEach(k=>delete selectedAnswers[k]);[...checkedAnswers].filter(k=>k.startsWith(id+'-')).forEach(k=>checkedAnswers.delete(k));saveQuizProgress();render();}));
 
   document.querySelector('#jump-lessons')?.addEventListener('click',()=>document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'}));
-  document.querySelector('#back-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';selectedAnswers={};checkedAnswers.clear();render();});
+  document.querySelector('#back-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();});
   document.querySelectorAll<HTMLElement>('[data-open]').forEach(el=>el.addEventListener('click',()=>openLesson(Number(el.dataset.open))));
   document.querySelector('#glossary-search')?.addEventListener('input',e=>{glossarySearch=(e.target as HTMLInputElement).value;render();const input=document.querySelector<HTMLInputElement>('#glossary-search');input?.focus();input?.setSelectionRange(glossarySearch.length,glossarySearch.length);});
   document.querySelectorAll<HTMLButtonElement>('[data-glossary-category]').forEach(el=>el.addEventListener('click',()=>{glossaryCategory=el.dataset.glossaryCategory||'All';render();}));
