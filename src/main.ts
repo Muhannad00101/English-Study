@@ -88,8 +88,11 @@ const lessonVideoSources: Record<number,string> = {1:"Jack Hartmann Kids Music C
 function lessonVideoView(l: Lesson) {
   const start = l.id===9 ? 11666 : l.id===10 ? 12324 : 0;
   const id = lessonVideoIds[l.id];
+  const title = lessonVideoTitles[l.id] || "English lesson";
+  const source = lessonVideoSources[l.id] || "English Study";
   const url = "https://www.youtube.com/watch?v="+id+(start ? "&t="+start+"s" : "");
-  return `<article class="video-panel"><div class="video-panel-heading"><div><span class="eyebrow dark">WATCH & LEARN</span><h2>فيديو الدرس</h2><p>\${lessonVideoTitles[l.id]}</p></div><span class="video-live">مصدر تعليمي موثوق</span></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/\${id}?rel=0&modestbranding=1&start=\${start}" title="\${escapeAttr(lessonVideoTitles[l.id])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-attribution"><span>المصدر: \${lessonVideoSources[l.id]}</span><a href="\${url}" target="_blank" rel="noopener noreferrer">فتح الفيديو على YouTube ↗</a></div></article>`;
+  const embedUrl = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0&modestbranding=1"+(start ? "&start="+start : "");
+  return `<article class="video-panel"><div class="video-panel-heading"><div><span class="eyebrow dark">WATCH & LEARN</span><h2>فيديو الدرس</h2><p>${escapeHtml(title)}</p></div><span class="video-live">مصدر تعليمي موثوق</span></div><div class="video-frame"><iframe src="${embedUrl}" title="${escapeAttr(title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-attribution"><span>المصدر: ${escapeHtml(source)}</span><a href="${url}" target="_blank" rel="noopener noreferrer">فتح الفيديو على YouTube ↗</a></div></article>`;
 }
 function lessonView(l: Lesson) {
   return `<section class="lesson-detail"><button class="back-button" id="back-home">→ العودة إلى الدروس</button><div class="detail-heading"><div><span class="eyebrow dark">LESSON ${String(l.id).padStart(2,'0')} · A0 BEGINNER</span><h1>${l.title}</h1><p class="english-title">${l.en} <span>· ${l.duration}</span></p></div><span class="detail-status ${completed.has(l.id)?'finished':''}">${completed.has(l.id)?'✓ مكتمل':'درس جديد'}</span></div>
