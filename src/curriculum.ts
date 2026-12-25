@@ -82,12 +82,17 @@ const unitTitles:Record<number,string> = {
   4:"التعبير المتقدم والتطبيق الشامل"
 };
 const levelInfo = [
+ {id:1,code:"A0–A1",title:"المستوى الأول · التأسيس",en:"Foundation English",description:"ابدأ من الحروف والأصوات والتعارف، ثم ابنِ الجملة وتعلّم المفردات والمهارات الأساسية خطوة بخطوة.",outcomes:["قراءة الحروف والكلمات الأساسية ونطقها.","التعريف بالنفس وإجراء محادثات بسيطة.","بناء جمل صحيحة واستخدام القواعد الأساسية.","فهم نصوص قصيرة والتعبير كتابةً وشفهياً."]},
  {id:2,code:"A1",title:"المستوى الثاني · المبتدئ المتقدم",en:"Elementary English",description:"انتقل من الجمل الأساسية إلى استخدام الإنجليزية في الروتين والماضي والشراء والسفر والتخطيط.",outcomes:["وصف ما يحدث الآن وما يحدث عادةً بدقة.","سرد أحداث ماضية وطرح الأسئلة عنها.","التعامل مع الكميات والشراء والمواقف اليومية.","المقارنة والتحدث عن الخطط والسفر."]},
  {id:3,code:"A2",title:"المستوى الثالث · ما قبل المتوسط",en:"Pre-Intermediate English",description:"وسّع قدرتك على الحديث عن التجارب والقصص والاحتمالات والنصيحة، واربط الجمل لتصبح أكثر استقلالاً.",outcomes:["التحدث عن التجارب والنتائج المرتبطة بالحاضر.","سرد القصص بترتيب زمني واضح.","تقديم النصائح وشرح الاحتمالات والشروط.","استخدام جمل الوصل والأفعال المركبة."]},
  {id:4,code:"B1",title:"المستوى الرابع · المتوسط",en:"Intermediate English",description:"استخدم تراكيب أوسع للتعبير عن الزمن والسبب والنتيجة والافتراض، واكتب وتتحدث بثقة في الدراسة والعمل.",outcomes:["التمييز بين الأزمنة المتقدمة في السياق.","استخدام المبني للمجهول والكلام المنقول.","مناقشة الافتراضات والاستنتاجات.","كتابة فقرات ومقالات وعروض مترابطة."]},
  {id:5,code:"B2",title:"المستوى الخامس · فوق المتوسط",en:"Upper-Intermediate English",description:"طوّر الدقة والمرونة في اللغة، وابنِ حججاً قوية، وافهم التعابير والتراكيب المتقدمة في السياقات الأكاديمية والمهنية.",outcomes:["استخدام تراكيب شرطية وتوكيدية متقدمة.","التعبير عن درجات اليقين واللباقة.","استخدام collocations وphrasal verbs وidioms بدقة.","كتابة ومناقشة قضايا معقدة نسبياً."]}
 ];
 const units = [
+ {levelId:1,id:1,title:"الانطلاقة والأساسيات",description:"الحروف والأصوات والتحيات والتعارف والمفردات الأولى.",lessonIds:Array.from({length:15},(_,i)=>i+1)},
+ {levelId:1,id:2,title:"بناء الجملة والقواعد",description:"تعلم ترتيب الجملة والضمائر والأفعال والأدوات والزمن الأساسي.",lessonIds:Array.from({length:15},(_,i)=>i+16)},
+ {levelId:1,id:3,title:"المفردات والمحادثة اليومية",description:"وسّع مفرداتك وتدرّب على مواقف الحياة اليومية والحوار.",lessonIds:Array.from({length:15},(_,i)=>i+31)},
+ {levelId:1,id:4,title:"مهارات اللغة والمراجعة النهائية",description:"طوّر الاستماع والقراءة والكتابة، ثم راجع واستعد للتقييم الختامي.",lessonIds:Array.from({length:14},(_,i)=>i+46)},
  {levelId:2,id:1,title:"الآن والعادات",description:"افهم الفرق بين ما يحدث الآن وما يتكرر، وصف روتينك وتوقيت أنشطتك.",lessonIds:[60,61,62]},
  {levelId:2,id:2,title:"حكايات من الماضي",description:"تحدث عن حالات وأحداث انتهت، واسأل عنها وانفِها بطريقة صحيحة.",lessonIds:[63,64,65]},
  {levelId:2,id:3,title:"الكميات والتسوق",description:"استخدم أسماء الكميات والطلبات والأسئلة العملية في المتاجر.",lessonIds:[66,67,68]},
@@ -110,7 +115,7 @@ export const curriculumUnits = units;
 export const advancedLessons:CurriculumLesson[] = seeds.map(s=>{
  const [w1,a1,so1,w2,a2,so2,w3,a3,so3,w4,a4,so4]=s.words;
  return {
-  id:s.id,levelId:s.level,unitId:s.unit,title:s.title,en:s.en,group:unitTitles[s.unit]||"التطبيق المتقدم",
+  id:s.id,levelId:s.level,unitId:s.unit,title:s.title,en:s.en,group:units.find(u=>u.levelId===s.level&&u.id===s.unit)?.title||"التطبيق المتقدم",
   duration:s.id%13===0?"35 دقيقة":"30 دقيقة",description:s.description,
   goals:[s.core,s.form,s.use],
   words:[{en:w1,ar:a1,sound:so1},{en:w2,ar:a2,sound:so2},{en:w3,ar:a3,sound:so3},{en:w4,ar:a4,sound:so4}],
