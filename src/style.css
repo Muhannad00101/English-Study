@@ -1356,3 +1356,91 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 [data-theme="dark"] .visual-teaching-example{background:#202d42}
 [data-theme="dark"] .visual-mistakes-grid .visual-mistake-card{background:#24243b;border-color:#3c3764}
 @media(max-width:760px){.visual-teaching-grid{grid-template-columns:1fr}.visual-mistake-card{grid-template-columns:1fr}}
+
+
+/* Curriculum levels and units — uses the existing M-Lingo palette */
+.curriculum-overview{align-items:center;gap:18px;flex-wrap:wrap}
+.curriculum-overview>div:first-child{flex:1 1 260px;min-width:0}
+.curriculum-overview h2{margin:5px 0 3px;font-size:20px}
+.curriculum-overview p{margin:0;color:#8792a3;font-size:11px}
+.overview-stat{min-width:88px;padding:12px 15px;background:#fff;border:1px solid #edf0f5;border-radius:12px;text-align:center}
+.overview-stat b{display:block;font:800 20px Manrope;color:#705ed9}
+.overview-stat small{display:block;margin-top:4px;color:#8792a3;font-size:10px}
+.curriculum-section,.curriculum-subpage{padding:22px 0 38px}
+.curriculum-section>.section-title,.curriculum-subpage>.section-title{align-items:end}
+.level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.level-card,.unit-card{position:relative;min-width:0;background:#fff;border:1px solid #edf0f5;border-radius:16px;padding:20px;box-shadow:0 5px 18px #26324b08;transition:border-color .2s,box-shadow .2s,transform .2s}
+.level-card.is-unlocked:hover,.unit-card:not(.is-locked):hover{transform:translateY(-2px);border-color:#d9d2ff;box-shadow:0 12px 26px #26324b10}
+.level-card.is-locked,.unit-card.is-locked{background:#f8f9fc;border-style:dashed}
+.level-card.is-complete,.unit-card.is-complete{border-color:#d8eee3}
+.level-card-top,.unit-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.level-code{display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:6px 10px;border-radius:8px;background:#f0edff;color:#705ed9;font:800 11px Manrope;direction:ltr}
+.level-lock,.unit-card-top>b{font-size:10px;color:#8994a5}
+.level-card h3,.unit-card h3{font-size:18px;line-height:1.55;margin:0 0 3px;color:#253249}
+.level-english{font:700 11px Manrope;color:#8b7be0;text-align:right;margin:0 0 11px}
+.level-card>p:not(.level-english),.unit-card>p{font-size:11px;line-height:1.9;color:#7d899b;min-height:43px;margin:0 0 16px}
+.level-progress,.unit-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8792a3;font-size:10px;margin:13px 0 7px}
+.level-progress b,.unit-progress b{color:#705ed9;font:800 11px Manrope}
+.progress-track{height:6px;background:#eceef5;border-radius:20px;overflow:hidden}
+.progress-track>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a99aff,#705ed9);transition:width .35s ease}
+.level-open-button,.unit-open-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:16px;padding:11px 13px;border:0;border-radius:10px;background:#705ed9;color:#fff;font:600 11px 'IBM Plex Sans Arabic';cursor:pointer;transition:background .2s,transform .2s}
+.level-open-button:hover:not(:disabled),.unit-open-button:hover:not(:disabled){background:#5e4bc5;transform:translateY(-1px)}
+.level-open-button:disabled,.unit-open-button:disabled{background:#e9eaf0;color:#9aa3b2;cursor:not-allowed}
+.level-lock-note{display:block;margin-top:10px;color:#9aa3b2;font-size:10px;line-height:1.7}
+.curriculum-subpage>.back-button{margin-bottom:22px}
+.curriculum-page-heading{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:17px;padding:22px;background:#fff;border:1px solid #edf0f5;border-radius:16px}
+.curriculum-page-heading>div:nth-child(2){min-width:0}
+.curriculum-page-heading h1{font-size:25px;line-height:1.5;margin:4px 0}
+.curriculum-page-heading p{margin:0;color:#8b7be0;font:600 11px Manrope;text-align:right}
+.curriculum-total{min-width:88px;text-align:center;padding:11px;background:#f7f6ff;border-radius:11px}
+.curriculum-total b{display:block;color:#705ed9;font:800 19px Manrope}
+.curriculum-total small{font-size:9px;color:#8994a5}
+.curriculum-description{margin:16px 2px;color:#748197;font-size:12px;line-height:2}
+.outcomes-panel{margin:18px 0 28px;padding:18px 20px;background:#f8f7ff;border:1px solid #e9e5ff;border-radius:14px}
+.outcomes-panel h3{font-size:14px;margin:0 0 12px;color:#3b3d62}
+.outcomes-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0;padding:0 19px 0 0}
+.outcomes-panel li{font-size:11px;line-height:1.8;color:#6f7890}
+.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.unit-card{padding:18px}
+.unit-card-top>span{font-size:10px;color:#8b7be0;font-weight:700}
+.unit-card h3{font-size:16px}
+.unit-card>p{min-height:44px}
+.unit-completion-note{margin-top:20px;padding:15px 17px;background:#f7f6ff;border:1px solid #e9e5ff;border-radius:12px;color:#7063aa;font-size:11px;line-height:1.8}
+.lesson-card.is-locked{opacity:.72;background:#f8f9fc}
+.lesson-card.is-locked .lesson-open{color:#9aa3b2;cursor:not-allowed}
+.completion-requirements{display:block;margin-top:9px;color:#8994a5;font-size:9px;line-height:1.8}
+[data-theme="dark"] .overview-stat,[data-theme="dark"] .level-card,[data-theme="dark"] .unit-card,[data-theme="dark"] .curriculum-page-heading{background:#1a2639;border-color:#2a3850}
+[data-theme="dark"] .level-card.is-locked,[data-theme="dark"] .unit-card.is-locked{background:#172235}
+[data-theme="dark"] .level-card h3,[data-theme="dark"] .unit-card h3,[data-theme="dark"] .curriculum-page-heading h1{color:#e7ecf5}
+[data-theme="dark"] .level-card>p:not(.level-english),[data-theme="dark"] .unit-card>p,[data-theme="dark"] .curriculum-description{color:#aab6c8}
+[data-theme="dark"] .outcomes-panel,[data-theme="dark"] .unit-completion-note,[data-theme="dark"] .curriculum-total{background:#202d42;border-color:#34415a}
+[data-theme="dark"] .outcomes-panel h3,[data-theme="dark"] .outcomes-panel li{color:#c0c9d8}
+[data-theme="dark"] .overview-stat small,[data-theme="dark"] .level-lock,[data-theme="dark"] .unit-card-top>b{color:#aab6c8}
+@media(max-width:900px){.level-grid,.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .curriculum-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .curriculum-overview>div:first-child{grid-column:1/-1}
+ .overview-stat{min-width:0;padding:10px 6px}
+ .overview-stat b{font-size:17px}
+ .level-grid,.unit-grid{grid-template-columns:1fr;gap:11px}
+ .level-card,.unit-card{padding:16px}
+ .level-card>p:not(.level-english),.unit-card>p{min-height:0}
+ .curriculum-page-heading{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px}
+ .curriculum-page-heading>.curriculum-total{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px}
+ .curriculum-page-heading h1{font-size:20px}
+ .curriculum-page-heading .eyebrow{font-size:9px}
+ .outcomes-panel ul{grid-template-columns:1fr;gap:7px}
+ .curriculum-section,.curriculum-subpage{padding-top:14px}
+}
+@media(max-width:380px){
+ .curriculum-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .overview-stat{padding:9px 4px}
+ .overview-stat b{font-size:15px}
+ .level-card h3,.unit-card h3{font-size:15px}
+ .curriculum-page-heading{padding:13px;gap:9px}
+ .curriculum-page-heading h1{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .level-card,.unit-card,.progress-track>i,.level-open-button,.unit-open-button{transition:none}
+ .level-card.is-unlocked:hover,.unit-card:not(.is-locked):hover,.level-open-button:hover:not(:disabled),.unit-open-button:hover:not(:disabled){transform:none}
+}
