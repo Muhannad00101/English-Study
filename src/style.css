@@ -934,3 +934,173 @@ html[data-theme="dark"] .notes-panel textarea{background:#10111a;border-color:#3
  .visual-step-dots{gap:3px}
  .visual-step-dots button{width:23px;height:23px}
 }
+
+
+/* Layout correction: prevent crowded/overlapping interactive explainer scenes */
+.interactive-stage{
+  height:760px;
+  min-height:760px;
+  overflow:hidden;
+}
+.interactive-stage .explainer-scenes{
+  inset:0 0 82px;
+  min-height:0;
+}
+.interactive-stage .visual-scene{
+  box-sizing:border-box;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:16px;
+  padding:62px clamp(16px,4vw,42px) 30px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(169,155,255,.45) transparent;
+  text-align:right;
+}
+.interactive-stage .visual-scene .explain-step{
+  top:18px;
+  right:clamp(16px,4vw,42px);
+}
+.interactive-stage .visual-scene .explain-copy{
+  width:min(900px,100%);
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+  flex:0 0 auto;
+}
+.interactive-stage .visual-scene .explain-copy p{
+  max-width:820px;
+  margin-inline:auto;
+}
+.interactive-stage .visual-scene .explain-intro-art{
+  flex:0 0 150px;
+  margin:0 auto;
+}
+.interactive-stage .visual-scene .visual-goals-grid,
+.interactive-stage .visual-scene .visual-word-grid,
+.interactive-stage .visual-scene .visual-detail,
+.interactive-stage .visual-scene .visual-connection-picker,
+.interactive-stage .visual-scene .visual-flow,
+.interactive-stage .visual-scene .visual-practice-card,
+.interactive-stage .visual-scene .visual-mini-quiz,
+.interactive-stage .visual-scene .visual-long-note,
+.interactive-stage .visual-scene .visual-prompt{
+  flex-shrink:0;
+}
+.interactive-stage .visual-scene .visual-goals-grid,
+.interactive-stage .visual-scene .visual-word-grid,
+.interactive-stage .visual-scene .visual-detail,
+.interactive-stage .visual-scene .visual-connection-picker,
+.interactive-stage .visual-scene .visual-flow,
+.interactive-stage .visual-scene .visual-practice-card,
+.interactive-stage .visual-scene .visual-mini-quiz,
+.interactive-stage .visual-scene .visual-long-note{
+  margin-inline:auto;
+}
+.interactive-stage .visual-controls{
+  z-index:10;
+  bottom:12px;
+  left:clamp(8px,2vw,22px);
+  right:clamp(8px,2vw,22px);
+  min-height:48px;
+  padding:5px 8px;
+  border:1px solid rgba(180,170,255,.14);
+  border-radius:13px;
+  background:rgba(12,12,24,.94);
+  backdrop-filter:blur(12px);
+}
+.interactive-stage .visual-step-dots{
+  flex:0 1 auto;
+  min-width:0;
+}
+.interactive-stage .visual-controls>button{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.interactive-stage .explainer-timeline{
+  z-index:11;
+}
+@media(max-width:700px){
+  .interactive-stage{
+    height:690px;
+    min-height:690px;
+  }
+  .interactive-stage .explainer-scenes{
+    inset:0 0 78px;
+  }
+  .interactive-stage .visual-scene{
+    gap:13px;
+    padding:58px 13px 25px;
+  }
+  .interactive-stage .visual-scene .explain-step{
+    top:16px;
+    right:14px;
+  }
+  .interactive-stage .visual-scene .explain-copy{
+    width:100%;
+  }
+  .interactive-stage .visual-scene .explain-copy h2{
+    font-size:21px;
+    line-height:1.45;
+  }
+  .interactive-stage .visual-scene .explain-copy p{
+    font-size:12px;
+    line-height:1.9;
+  }
+  .interactive-stage .visual-scene .explain-intro-art{
+    flex-basis:112px;
+    width:112px;
+    height:112px;
+  }
+  .interactive-stage .visual-controls{
+    left:6px;
+    right:6px;
+    bottom:9px;
+    min-height:54px;
+    gap:4px;
+    padding:5px;
+  }
+  .interactive-stage .visual-controls>button{
+    padding:8px 7px;
+    font-size:10px;
+  }
+  .interactive-stage .visual-step-dots{
+    gap:3px;
+  }
+  .interactive-stage .visual-step-dots button{
+    width:23px;
+    height:23px;
+    flex:0 0 23px;
+  }
+  .interactive-stage .visual-step-count{
+    min-width:28px;
+    font-size:9px;
+  }
+  .interactive-stage .visual-word-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .interactive-stage .visual-goals-grid{
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:360px){
+  .interactive-stage .visual-controls{
+    gap:2px;
+    padding:4px;
+  }
+  .interactive-stage .visual-controls>button{
+    padding:7px 5px;
+    font-size:9px;
+  }
+  .interactive-stage .visual-step-dots button{
+    width:20px;
+    height:20px;
+    flex-basis:20px;
+    font-size:9px;
+  }
+  .interactive-stage .visual-step-count{
+    min-width:24px;
+  }
+}
