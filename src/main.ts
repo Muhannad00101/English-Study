@@ -224,7 +224,7 @@ function lessonVideoView(l: Lesson) {
      '<section class="explainer-scene visual-scene" data-visual-scene="3"><span class="explain-step">04 <b>طبّق ما تعلمته</b></span><div class="explain-copy"><small>PUT IT INTO PRACTICE</small><h2>مهمتك العملية في هذا الدرس</h2><p>هذه الخطوة تنقلك من معرفة المعلومة إلى استخدامها. اقرأ المطلوب، نفّذه بنفسك، ثم قارن عملك بأهداف الدرس.</p></div><div class="visual-practice-card"><span>YOUR TASK</span><p>'+escapeHtml(l.practice)+'</p></div><div class="visual-long-note"><b>طريقة تنفيذ المهمة</b><ol><li>اقرأ المطلوب مرة كاملة.</li><li>حاول الحل من ذاكرتك دون نسخ الشرح.</li><li>راجع الأهداف وتأكد أنك طبّقت كل نقطة.</li><li>اكتب ملاحظتك أو المثال الذي تعلمته في دفتر الدرس أسفل الصفحة.</li></ol></div><div class="visual-prompt">خذ وقتك؛ التطبيق أهم من سرعة إنهاء المراحل.</div></section>'+
      '<section class="explainer-scene visual-scene" data-visual-scene="4"><span class="explain-step">05 <b>اختبر فهمك وثبّت المعلومة</b></span><div class="explain-copy"><small>KNOWLEDGE CHECK</small><h2>هل أتقنت الفكرة؟</h2><p>اختر إجابتك أولاً، ثم اضغط على زر التحقق. إذا لم تكن صحيحة، ارجع إلى الشرح وحاول مجدداً.</p></div><div class="visual-mini-quiz"><b>'+escapeHtml(l.question)+'</b><div class="visual-answer-list">'+choices+'</div><button type="button" class="visual-check-answer">تحقق من إجابتي</button><p class="visual-answer-feedback" aria-live="polite"></p></div><div class="visual-long-note"><b>قبل إنهاء الدرس</b><p>تأكد أنك فهمت الأهداف، وراجعت المفردات، ونفذت المهمة العملية. بعد ذلك أكمل الاختبار الموجود أسفل الشرح لتثبيت تعلمك.</p></div></section>'+
     '</div>'+
-    '<div class="visual-controls"><button type="button" class="visual-prev" disabled>السابق</button><div class="visual-step-dots">'+[0,1,2,3,4].map(i=>'<button type="button" data-visual-go="'+i+'" class="'+(i===0?'is-active':'')+'" aria-label="الانتقال إلى المرحلة '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div><span class="visual-step-count"><b data-visual-current>1</b> / 5</span><button type="button" class="visual-next">المرحلة التالية ←</button></div>'+
+    '<div class="visual-controls"><button type="button" class="visual-prev" disabled>السابق</button><div class="visual-step-dots">'+[0,1,2,3,4].map(i=>'<button type="button" data-visual-go="'+i+'" class="'+(i===0?'is-active':'')+'" aria-label="الانتقال إلى المرحلة '+(i+1)+'" aria-pressed="'+(i===0?'true':'false')+'" '+(i===0?'aria-current="step"':'')+'>'+(i+1)+'</button>').join('')+'</div><span class="visual-step-count"><b data-visual-current>1</b> / 5</span><button type="button" class="visual-next">المرحلة التالية ←</button></div>'+
     '<div class="explainer-timeline"><span data-visual-progress></span></div><div class="explainer-watermark">M-LINGO <b>•</b></div>'+
    '</div><div class="explainer-caption"><span>افهم ← استكشف ← اربط ← طبّق ← اختبر</span><span>5 مراحل تعليمية · تفاعلي · بدون صوت</span></div></article>';
 }
@@ -298,7 +298,29 @@ function bindEvents() {
 
   const visualScenes=[...document.querySelectorAll<HTMLElement>('[data-visual-scene]')];
   let visualIndex=0;
-  const showVisualScene=(index:number)=>{visualIndex=Math.max(0,Math.min(4,index));visualScenes.forEach((scene,i)=>scene.classList.toggle('is-active',i===visualIndex));document.querySelectorAll<HTMLButtonElement>('[data-visual-go]').forEach(b=>b.classList.toggle('is-active',Number(b.dataset.visualGo)===visualIndex));const current=document.querySelector<HTMLElement>('[data-visual-current]');const progress=document.querySelector<HTMLElement>('[data-visual-progress]');const prev=document.querySelector<HTMLButtonElement>('.visual-prev');const next=document.querySelector<HTMLButtonElement>('.visual-next');if(current)current.textContent=String(visualIndex+1);if(progress)progress.style.width=((visualIndex+1)*20)+'%';if(prev)prev.disabled=visualIndex===0;if(next)next.textContent=visualIndex===4?'إعادة الشرح ↺':'المرحلة التالية ←';};
+  const showVisualScene=(index:number)=>{
+    visualIndex=Math.max(0,Math.min(4,index));
+    visualScenes.forEach((scene,i)=>{
+      const active=i===visualIndex;
+      scene.classList.toggle('is-active',active);
+      scene.setAttribute('aria-hidden',String(!active));
+      if(active)scene.scrollTop=0;
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-visual-go]').forEach(b=>{
+      const active=Number(b.dataset.visualGo)===visualIndex;
+      b.classList.toggle('is-active',active);
+      b.setAttribute('aria-pressed',String(active));
+      if(active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    });
+    const current=document.querySelector<HTMLElement>('[data-visual-current]');
+    const progress=document.querySelector<HTMLElement>('[data-visual-progress]');
+    const prev=document.querySelector<HTMLButtonElement>('.visual-prev');
+    const next=document.querySelector<HTMLButtonElement>('.visual-next');
+    if(current)current.textContent=String(visualIndex+1);
+    if(progress)progress.style.width=((visualIndex+1)*20)+'%';
+    if(prev){prev.disabled=visualIndex===0;prev.setAttribute('aria-label',visualIndex===0?'أنت في بداية الشرح':'العودة إلى المرحلة السابقة');}
+    if(next){next.textContent=visualIndex===4?'إعادة الشرح ↺':'المرحلة التالية ←';next.setAttribute('aria-label',visualIndex===4?'إعادة الشرح من البداية':'الانتقال إلى المرحلة التالية');}
+  };
   document.querySelectorAll<HTMLButtonElement>('[data-visual-go]').forEach(b=>b.addEventListener('click',()=>showVisualScene(Number(b.dataset.visualGo))));
   document.querySelector('.visual-prev')?.addEventListener('click',()=>showVisualScene(visualIndex-1));
   document.querySelector('.visual-next')?.addEventListener('click',()=>showVisualScene(visualIndex===4?0:visualIndex+1));
