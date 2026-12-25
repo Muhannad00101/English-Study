@@ -86,7 +86,7 @@ const lessonVideoIds: Record<number,string> = {1:"804e5iDYzSc",2:"804e5iDYzSc",3
 const lessonVideoTitles: Record<number,string> = {1:"تعلم الإنجليزية من الصفر: الحروف والنطق – ZAmericanEnglish",2:"كورس الصوتيات: نطق الحروف الإنجليزية – ZAmericanEnglish",3:"العبارات الأساسية والتحيات – Let's Practice English",4:"التعريف والتحيات والعبارات اليومية – Let's Practice English",5:"الحروف وتهجئة الكلمات – ZAmericanEnglish",6:"تعلم النطق الصحيح للحروف – ZAmericanEnglish",7:"كورس القراءة والنطق للمبتدئين – Master English",8:"تعلم الأرقام الإنجليزية – ZAmericanEnglish",9:"أيام الأسبوع – Master English",10:"أشهر السنة – Master English",11:"كلمات عن العائلة – ZAmericanEnglish",12:"تعلم الوظائف باللغة الإنجليزية – ZAmericanEnglish",13:"عبارات التعارف الأساسية – Let's Practice English",14:"كلمات المنزل والفصل – ZAmericanEnglish",15:"مراجعة تأسيسية للنطق والقراءة – ZAmericanEnglish"};
 const lessonVideoSources: Record<number,string> = {1:"ZAmericanEnglish – شرح عربي",2:"ZAmericanEnglish – شرح عربي",3:"Let's Practice English – شرح عربي",4:"Let's Practice English – شرح عربي",5:"ZAmericanEnglish – شرح عربي",6:"ZAmericanEnglish – شرح عربي",7:"Master English – شرح عربي",8:"ZAmericanEnglish – شرح عربي",9:"Master English – شرح عربي",10:"Master English – شرح عربي",11:"ZAmericanEnglish – شرح عربي",12:"ZAmericanEnglish – شرح عربي",13:"Let's Practice English – شرح عربي",14:"ZAmericanEnglish – شرح عربي",15:"ZAmericanEnglish – شرح عربي"};
 function lessonVideoView(l: Lesson) {
-  const start = l.id===9 ? 11666 : l.id===10 ? 12324 : 0;
+  const start = l.id===9 ? 6855 : l.id===10 ? 5440 : 0;
   const id = lessonVideoIds[l.id];
   const title = lessonVideoTitles[l.id] || "English lesson";
   const source = lessonVideoSources[l.id] || "English Study";
