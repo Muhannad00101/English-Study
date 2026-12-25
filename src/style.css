@@ -1114,3 +1114,34 @@ html[data-theme="dark"] .notes-panel textarea{background:#10111a;border-color:#3
 html[data-theme="dark"] .glossary-pagination{background:#0b0b0b;border-color:#252525;color:#a3a3a3}
 html[data-theme="dark"] .glossary-pagination button{background:#151515;border-color:#303030;color:#ddd}
 @media(max-width:480px){.glossary-pagination{align-items:flex-start;flex-direction:column}.glossary-pagination>div{width:100%;justify-content:space-between}.glossary-pagination button{min-width:82px}}
+
+/* Reflow the interactive visual lesson: natural spacing and scrollable scenes */
+.interactive-stage{height:760px;min-height:760px}
+.interactive-stage .explainer-scenes{inset:0 0 82px}
+.interactive-stage .visual-scene{justify-content:flex-start;align-items:center;gap:18px;padding:64px clamp(16px,3vw,34px) 28px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.interactive-stage .visual-scene>*{flex:0 0 auto;max-width:100%}
+.interactive-stage .visual-scene .explain-intro-art{margin:8px auto;flex-shrink:0}
+.interactive-stage .visual-goals-grid,.interactive-stage .visual-long-note,.interactive-stage .visual-word-grid,.interactive-stage .visual-practice-card,.interactive-stage .visual-mini-quiz{margin-left:auto;margin-right:auto}
+.interactive-stage .visual-connection-picker{width:min(100%,850px);max-height:210px;overflow-y:auto}
+.interactive-stage .visual-answer-list{gap:9px}
+@media(max-width:700px){
+ .interactive-stage{height:690px;min-height:690px}
+ .interactive-stage .explainer-scenes{inset:0 0 84px}
+ .interactive-stage .visual-scene{gap:14px;padding:58px 14px 26px}
+ .interactive-stage .visual-scene .explain-copy h2{font-size:21px;line-height:1.45}
+ .interactive-stage .visual-scene .explain-copy p{font-size:12px;line-height:1.9}
+ .interactive-stage .visual-goals-grid{grid-template-columns:1fr;gap:8px}
+ .interactive-stage .visual-goal-card{padding:11px}
+ .interactive-stage .visual-word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .interactive-stage .visual-word-card{min-height:92px;padding:10px}
+ .interactive-stage .visual-connection-picker{max-height:170px}
+ .interactive-stage .visual-practice-card,.interactive-stage .visual-mini-quiz{padding:15px}
+ .interactive-stage .visual-answer-list{grid-template-columns:1fr;gap:7px}
+ .interactive-stage .visual-controls{left:7px;right:7px;bottom:8px;min-height:58px;gap:5px;padding:5px}
+}
+@media(max-width:380px){
+ .interactive-stage{height:660px;min-height:660px}
+ .interactive-stage .visual-scene{padding-inline:11px}
+ .interactive-stage .visual-controls>button{padding:7px 5px;font-size:9px}
+ .interactive-stage .visual-step-dots button{width:20px;height:20px;flex-basis:20px}
+}
