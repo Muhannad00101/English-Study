@@ -100,17 +100,26 @@ function homeView(filtered: Lesson[]) {
   <section class="lesson-section" id="lesson-list"><div class="section-title"><div><span class="eyebrow dark">A0 · BEGINNER</span><h2>الدروس التأسيسية</h2><p>اختر درساً للبدء أو تابع من حيث توقفت.</p></div><label class="search-box"><span>⌕</span><input id="lesson-search" placeholder="ابحث عن درس..." value="${escapeHtml(searchTerm)}" /></label></div>
   <div class="lesson-grid">${filtered.map(l=>`<article class="lesson-card ${completed.has(l.id)?'is-complete':''}"><div class="lesson-card-head"><span class="lesson-number">${String(l.id).padStart(2,'0')}</span><span class="lesson-duration">${l.duration}</span></div><span class="lesson-group">${l.group}</span><h3>${l.title}</h3><p class="lesson-en">${l.en}</p><p class="lesson-desc">${l.description}</p><button class="lesson-open" data-open="${l.id}">${completed.has(l.id)?'مراجعة الدرس':'ابدأ الدرس'} <span>←</span></button>${completed.has(l.id)?'<span class="done-mark">✓ مكتمل</span>':''}</article>`).join('') || '<div class="empty-state">لا توجد دروس تطابق بحثك.</div>'}</div></section>`;
 }
-const lessonVideoIds: Record<number,string> = {1:"804e5iDYzSc",2:"804e5iDYzSc",3:"2L6bxmFFo4c",4:"2L6bxmFFo4c",5:"804e5iDYzSc",6:"804e5iDYzSc",7:"T24Oc6lHK6s",8:"pI3CrFMsduY",9:"T24Oc6lHK6s",10:"T24Oc6lHK6s",11:"S_deJPyvtfo",12:"AZZCsweJaiw",13:"2L6bxmFFo4c",14:"m8VUaW1b_z8",15:"804e5iDYzSc"};
-const lessonVideoTitles: Record<number,string> = {1:"تعلم الإنجليزية من الصفر: الحروف والنطق – ZAmericanEnglish",2:"كورس الصوتيات: نطق الحروف الإنجليزية – ZAmericanEnglish",3:"العبارات الأساسية والتحيات – Let's Practice English",4:"التعريف والتحيات والعبارات اليومية – Let's Practice English",5:"الحروف وتهجئة الكلمات – ZAmericanEnglish",6:"تعلم النطق الصحيح للحروف – ZAmericanEnglish",7:"كورس القراءة والنطق للمبتدئين – Master English",8:"تعلم الأرقام الإنجليزية – ZAmericanEnglish",9:"أيام الأسبوع – Master English",10:"أشهر السنة – Master English",11:"كلمات عن العائلة – ZAmericanEnglish",12:"تعلم الوظائف باللغة الإنجليزية – ZAmericanEnglish",13:"عبارات التعارف الأساسية – Let's Practice English",14:"كلمات المنزل والفصل – ZAmericanEnglish",15:"مراجعة تأسيسية للنطق والقراءة – ZAmericanEnglish"};
-const lessonVideoSources: Record<number,string> = {1:"ZAmericanEnglish – شرح عربي",2:"ZAmericanEnglish – شرح عربي",3:"Let's Practice English – شرح عربي",4:"Let's Practice English – شرح عربي",5:"ZAmericanEnglish – شرح عربي",6:"ZAmericanEnglish – شرح عربي",7:"Master English – شرح عربي",8:"ZAmericanEnglish – شرح عربي",9:"Master English – شرح عربي",10:"Master English – شرح عربي",11:"ZAmericanEnglish – شرح عربي",12:"ZAmericanEnglish – شرح عربي",13:"Let's Practice English – شرح عربي",14:"ZAmericanEnglish – شرح عربي",15:"ZAmericanEnglish – شرح عربي"};
 function lessonVideoView(l: Lesson) {
-  const start = l.id===9 ? 6855 : l.id===10 ? 5440 : 0;
-  const id = lessonVideoIds[l.id];
-  const title = lessonVideoTitles[l.id] || "English lesson";
-  const source = lessonVideoSources[l.id] || "English Study";
-  const url = "https://www.youtube.com/watch?v="+id+(start ? "&t="+start+"s" : "");
-  const embedUrl = "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0&modestbranding=1"+(start ? "&start="+start : "");
-  return `<article class="video-panel"><div class="video-panel-heading"><div><span class="eyebrow dark">WATCH & LEARN</span><h2>فيديو الدرس</h2><p>${escapeHtml(title)}</p></div><span class="video-live">مصدر تعليمي موثوق</span></div><div class="video-frame"><iframe src="${embedUrl}" title="${escapeAttr(title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-attribution"><span>المصدر: ${escapeHtml(source)}</span><a href="${url}" target="_blank" rel="noopener noreferrer">فتح الفيديو على YouTube ↗</a></div></article>`;
+  const words = l.words.slice(0, 4);
+  const wordCards = words.map((w, i) => `<div class="motion-word motion-word-${i+1}"><b>${escapeHtml(w.en)}</b><span>${escapeHtml(w.ar)}</span><small>${escapeHtml(w.sound)}</small></div>`).join("");
+  const focus = words[0] || {en:l.en,ar:l.title,sound:""};
+  const second = words[1] || focus;
+  const example = l.practice.length > 110 ? l.practice.slice(0,107)+"…" : l.practice;
+  return `<article class="motion-lesson" aria-label="شرح مرئي متحرك لدرس ${escapeAttr(l.title)}">
+    <div class="motion-topline"><span class="motion-kicker"><i></i> ENGLISH STUDY · VISUAL LESSON</span><span class="motion-duration">شرح تفاعلي قصير</span></div>
+    <div class="motion-stage">
+      <div class="motion-orbit orbit-one"></div><div class="motion-orbit orbit-two"></div><div class="motion-glow"></div>
+      <div class="motion-scenes">
+        <section class="motion-scene scene-one"><span class="motion-step">01 / INTRO</span><div class="motion-overline">LET'S LEARN ENGLISH</div><h2>${escapeHtml(l.title)}</h2><p>${escapeHtml(l.en)}</p><div class="motion-title-mark"><span></span><span></span><span></span></div><small>فكرة الدرس في دقائق</small></section>
+        <section class="motion-scene scene-two"><span class="motion-step">02 / VOCABULARY</span><div class="motion-overline">WORDS TO REMEMBER</div><h2>كلمات أساسية</h2><div class="motion-words">${wordCards}</div></section>
+        <section class="motion-scene scene-three"><span class="motion-step">03 / UNDERSTAND</span><div class="motion-overline">SEE THE DIFFERENCE</div><h2>اربط الكلمة بمعناها</h2><div class="motion-match"><div class="motion-match-card"><small>ENGLISH</small><b>${escapeHtml(focus.en)}</b></div><div class="motion-match-arrow">↔</div><div class="motion-match-card match-ar"><small>العربية</small><b>${escapeHtml(focus.ar)}</b></div></div><p class="motion-sound">النطق التقريبي: <strong>${escapeHtml(focus.sound)}</strong></p></section>
+        <section class="motion-scene scene-four"><span class="motion-step">04 / PRACTICE</span><div class="motion-overline">YOUR TURN</div><h2>جرّب بنفسك</h2><div class="motion-example"><span>تطبيق الدرس</span><p>${escapeHtml(example)}</p></div><div class="motion-recap"><b>${escapeHtml(focus.en)}</b><span>+</span><b>${escapeHtml(second.en)}</b></div><small>أكمل التدريب والأسئلة بالأسفل</small></section>
+      </div>
+      <div class="motion-progress"><span></span></div><div class="motion-play-mark">ES<span>•</span></div>
+    </div>
+    <div class="motion-caption"><span>شرح مرئي من إعداد English Study</span><span>يتكرر تلقائياً <b>↻</b></span></div>
+  </article>`;
 }
 function lessonView(l: Lesson) {
   const quizQuestions = [{question:l.question, choices:l.choices, answer:l.answer}, ...(extraQuizQuestions[l.id] || [])];
