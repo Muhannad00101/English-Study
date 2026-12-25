@@ -111,7 +111,7 @@ let glossaryPage=0;
 let searchTerm = "";
 let selectedAnswers: Record<string,string> = readStored<Record<string,string>>(QUIZ_STORAGE_KEY,{});
 let checkedAnswers = new Set<string>(readStored<string[]>(QUIZ_STORAGE_KEY+"-checked",[]));
-let savedLessons = new Set<number>(readStored<number[]>(SAVED_LESSONS_KEY,[]).filter(id=>Number.isInteger(id)&&id>=1&&id<=59));
+let savedLessons = new Set<number>(readStored<number[]>(SAVED_LESSONS_KEY,[]).filter(id=>Number.isInteger(id)&&id>=1&&id<=111));
 let lastLesson = readStored<number>(LAST_LESSON_KEY,0);
 let studyStreak = readStored<number>(STREAK_KEY,0);
 function saveQuizProgress(){localStorage.setItem(QUIZ_STORAGE_KEY,JSON.stringify(selectedAnswers));localStorage.setItem(QUIZ_STORAGE_KEY+"-checked",JSON.stringify([...checkedAnswers]));}
