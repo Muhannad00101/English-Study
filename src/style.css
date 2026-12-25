@@ -1104,3 +1104,13 @@ html[data-theme="dark"] .notes-panel textarea{background:#10111a;border-color:#3
     min-width:24px;
   }
 }
+
+/* Dictionary pagination for a lightweight 1000-word catalogue */
+.glossary-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 4px;padding:12px 14px;border:1px solid #e8eaf1;border-radius:13px;background:#fff;color:#788397;font-size:11px}
+.glossary-pagination>div{display:flex;align-items:center;gap:10px}
+.glossary-pagination button{border:1px solid #e5e7ef;background:#f8f8fc;color:#4e5870;border-radius:9px;padding:8px 12px;font:700 11px 'IBM Plex Sans Arabic';cursor:pointer}
+.glossary-pagination button:disabled{opacity:.4;cursor:not-allowed}
+.glossary-pagination b{color:#7564d7;font:800 11px Manrope;white-space:nowrap}
+html[data-theme="dark"] .glossary-pagination{background:#0b0b0b;border-color:#252525;color:#a3a3a3}
+html[data-theme="dark"] .glossary-pagination button{background:#151515;border-color:#303030;color:#ddd}
+@media(max-width:480px){.glossary-pagination{align-items:flex-start;flex-direction:column}.glossary-pagination>div{width:100%;justify-content:space-between}.glossary-pagination button{min-width:82px}}
