@@ -66,30 +66,31 @@ function homeView(filtered: Lesson[]) {
   <section class="lesson-section" id="lesson-list"><div class="section-title"><div><span class="eyebrow dark">A0 · BEGINNER</span><h2>الدروس التأسيسية</h2><p>اختر درساً للبدء أو تابع من حيث توقفت.</p></div><label class="search-box"><span>⌕</span><input id="lesson-search" placeholder="ابحث عن درس..." value="${escapeHtml(searchTerm)}" /></label></div>
   <div class="lesson-grid">${filtered.map(l=>`<article class="lesson-card ${completed.has(l.id)?'is-complete':''}"><div class="lesson-card-head"><span class="lesson-number">${String(l.id).padStart(2,'0')}</span><span class="lesson-duration">${l.duration}</span></div><span class="lesson-group">${l.group}</span><h3>${l.title}</h3><p class="lesson-en">${l.en}</p><p class="lesson-desc">${l.description}</p><button class="lesson-open" data-open="${l.id}">${completed.has(l.id)?'مراجعة الدرس':'ابدأ الدرس'} <span>←</span></button>${completed.has(l.id)?'<span class="done-mark">✓ مكتمل</span>':''}</article>`).join('') || '<div class="empty-state">لا توجد دروس تطابق بحثك.</div>'}</div></section>`;
 }
-function getYouTubeId(url: string): string | null {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname === "youtu.be") return parsed.pathname.slice(1).split("/")[0] || null;
-    if (parsed.hostname.endsWith("youtube.com")) {
-      if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
-      const match = parsed.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);
-      return match?.[1] || null;
-    }
-  } catch { /* not a valid URL */ }
-  return null;
-}
+const lessonSummaries: Record<number,string> = {
+1:"The English alphabet has 26 letters. Learn uppercase and lowercase forms. <span>تتكون الأبجدية الإنجليزية من 26 حرفاً ولكل حرف شكل كبير وصغير.</span>",
+2:"A letter name can differ from its sound. Practise vowel and consonant sounds. <span>قد يختلف اسم الحرف عن صوته؛ تدرب على أصوات الحروف.</span>",
+3:"Use Hello and Good morning to greet people. Reply politely. <span>استخدم التحيات المناسبة وابدأ المحادثة بأدب.</span>",
+4:"Introduce yourself with My name is and I am from. Ask How are you? <span>عرّف باسمك وبلدك واسأل عن الحال.</span>",
+5:"Ask How do you spell your name? Then say each letter clearly. <span>اسأل عن تهجئة الاسم وانطق الحروف بوضوح.</span>",
+6:"Listen first, then repeat words slowly and clearly. <span>استمع أولاً ثم كرر الكلمات ببطء ووضوح.</span>",
+7:"Read short familiar words by connecting letters to their sounds. <span>اقرأ كلمات قصيرة واربط الحروف بأصواتها.</span>",
+8:"Learn numbers from one to one hundred for everyday information. <span>تعلم الأرقام من واحد إلى مئة لاستخدامها يومياً.</span>",
+9:"Learn the seven days of the week and use on with a day. <span>احفظ أيام الأسبوع واستخدم on قبل اليوم.</span>",
+10:"Learn the twelve months in order and use them for dates. <span>احفظ الأشهر الاثني عشر واستخدمها لذكر التواريخ.</span>",
+11:"Learn family words such as mother, father, brother, and sister. <span>تعلم أسماء أفراد العائلة واستخدمها في جمل.</span>",
+12:"Learn job names and ask What do you do? <span>تعلم أسماء الوظائف واسأل عن مهنة الشخص.</span>",
+13:"Learn the difference between a country and a nationality. <span>تعرف على الفرق بين اسم الدولة والجنسية.</span>",
+14:"Learn everyday objects and use I have to say what you own. <span>تعلم أسماء الأشياء واستخدم I have للتعبير عما تملك.</span>",
+15:"Review letters, greetings, introductions, numbers, and basic vocabulary. <span>راجع الحروف والتحيات والتعارف والأرقام والمفردات.</span>"
+};
 function lessonView(l: Lesson) {
-  const videoId = getYouTubeId(l.sourceUrl);
-  const videoPanel = videoId
-    ? `<article class="video-panel"><div class="video-panel-heading"><div><span class="eyebrow dark">LESSON VIDEO</span><h2>شاهد المقطع داخل الدرس</h2><p>يمكنك تشغيل الفيديو ومتابعة الشرح دون مغادرة English Study.</p></div><span class="video-live">▶ فيديو مضمّن</span></div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0" title="${escapeAttr(l.title)} – ${escapeAttr(l.source)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-attribution">المصدر: ${l.source} · <a href="${escapeAttr(l.sourceUrl)}" target="_blank" rel="noreferrer">فتح الفيديو على YouTube</a></div></article>`
-    : `<article class="video-panel video-unavailable"><span class="video-placeholder-icon">▶</span><div><h2>فيديو هذا الدرس قيد التجهيز</h2><p>لم نعتمد رابط فيديو مباشر لهذا الدرس بعد، لذلك لن نعرض رابطاً عاماً أو مقطعاً غير مطابق. سنضيف المشغّل هنا بمجرد التحقق من الفيديو الصحيح.</p></div></article>`;
   return `<section class="lesson-detail"><button class="back-button" id="back-home">→ العودة إلى الدروس</button><div class="detail-heading"><div><span class="eyebrow dark">LESSON ${String(l.id).padStart(2,'0')} · A0 BEGINNER</span><h1>${l.title}</h1><p class="english-title">${l.en} <span>· ${l.duration}</span></p></div><span class="detail-status ${completed.has(l.id)?'finished':''}">${completed.has(l.id)?'✓ مكتمل':'درس جديد'}</span></div>
-  ${videoPanel}
+  <article class="content-panel lesson-summary"><span class="eyebrow dark">QUICK LESSON SUMMARY</span><h2>ملخص الدرس</h2><p>${lessonSummaries[l.id]}</p></article>
   <div class="detail-layout"><div class="detail-main"><article class="content-panel"><h2>عن الدرس</h2><p>${l.description}</p><h3>ماذا ستتعلم؟</h3><ul class="goal-list">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></article>
   <article class="content-panel"><h2>المفردات الأساسية</h2><div class="vocab-grid">${l.words.map(w=>`<div class="vocab-item"><b>${w.en}</b><span>${w.ar}</span><small>النطق التقريبي: ${w.sound}</small></div>`).join('')}</div><p class="pronunciation-note">النطق المكتوب بالعربية تقريبي للمساعدة، والأفضل الاستماع إلى النطق الأصلي.</p></article>
   <article class="content-panel practice-panel"><h2>تدرّب بنفسك</h2><p>${l.practice}</p></article>
   <article class="content-panel quiz-panel"><span class="eyebrow dark">QUICK CHECK</span><h2>اختبر فهمك</h2><p class="quiz-question">${l.question}</p><div class="quiz-options">${l.choices.map(c=>`<button class="quiz-option ${selectedAnswer===c?'chosen':''} ${answerChecked&&c===l.answer?'correct':''} ${answerChecked&&selectedAnswer===c&&c!==l.answer?'incorrect':''}" data-choice="${escapeAttr(c)}">${c}</button>`).join('')}</div><div class="quiz-footer"><button class="secondary-button" id="check-answer" ${selectedAnswer?'':'disabled'}>تحقق من الإجابة</button><span class="quiz-feedback">${answerChecked?(selectedAnswer===l.answer?'أحسنت! إجابة صحيحة.':'حاول مرة أخرى. الإجابة الصحيحة: '+l.answer):''}</span></div></article></div>
-  <aside class="detail-aside"><div class="source-panel"><span class="source-icon">▶</span><h3>مصدر الدرس</h3><p>${l.source}</p>${videoId ? `<a href="${escapeAttr(l.sourceUrl)}" target="_blank" rel="noreferrer">فتح الفيديو الأصلي ↗</a>` : '<span class="source-pending">الفيديو المحدد قيد التحقق</span>'}<small>${l.sourceStatus}</small></div><div class="completion-panel"><h3>إنهاء الدرس</h3><p>بعد مشاهدة المصدر وإكمال التدريب، علّم الدرس كمكتمل لحفظ تقدمك.</p><button class="complete-button" id="mark-complete">${completed.has(l.id)?'إلغاء إكمال الدرس':'✓ إكمال الدرس'}</button></div><div class="next-panel"><small>الدرس التالي</small><b>${lessons.find(x=>x.id===l.id+1)?.title || 'انتهت الوحدة'}</b><button id="next-lesson" ${l.id===lessons.length?'disabled':''}>التالي ←</button></div></aside></div></section>`;
+  <aside class="detail-aside"><div class="completion-panel"><h3>إنهاء الدرس</h3><p>بعد قراءة الملخص وإكمال التدريب، علّم الدرس كمكتمل لحفظ تقدمك.</p><button class="complete-button" id="mark-complete">${completed.has(l.id)?'إلغاء إكمال الدرس':'✓ إكمال الدرس'}</button></div><div class="next-panel"><small>الدرس التالي</small><b>${lessons.find(x=>x.id===l.id+1)?.title || 'انتهت الوحدة'}</b><button id="next-lesson" ${l.id===lessons.length?'disabled':''}>التالي ←</button></div></aside></div></section>`;
 }
 function bindEvents() {
   document.querySelector("#theme-toggle")?.addEventListener("click",()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,theme);render();});
