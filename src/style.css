@@ -220,3 +220,126 @@ html[data-theme="dark"] .sidebar-note{background:#172337}
 :root[data-theme="dark"] .video-panel-heading p,:root[data-theme="dark"] .video-unavailable p,:root[data-theme="dark"] .video-attribution{color:#aab5c6}
 :root[data-theme="dark"] .video-unavailable{background:linear-gradient(135deg,#1b2638,#242746)}
 @media(max-width:700px){.video-panel{padding:13px}.video-panel-heading{align-items:flex-start;flex-direction:column}.video-panel-heading h2{font-size:16px}.video-panel-heading p{font-size:11px}}
+
+
+/* ===== Mobile-first layout repair ===== */
+html, body, #app { width:100%; min-height:100%; }
+body { overflow-x:hidden; }
+.layout, .main-area, .detail-main, .detail-aside, .lesson-section { min-width:0; }
+img, iframe, video { max-width:100%; }
+button, input { max-width:100%; }
+.lesson-card, .content-panel, .source-panel, .completion-panel, .next-panel, .video-panel { min-width:0; }
+.lesson-card h3, .lesson-desc, .content-panel p, .goal-list li,
+.source-panel p, .source-panel small, .completion-panel p,
+.video-panel p, .video-attribution, footer span {
+  overflow-wrap:anywhere;
+}
+.lesson-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.detail-layout { grid-template-columns:minmax(0,1fr) 300px; }
+.video-frame { width:100%; }
+
+/* Tablets and small laptops */
+@media (max-width: 1050px) {
+  .main-area { width:calc(100% - 278px); padding:0 24px; }
+  .lesson-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail-layout { grid-template-columns:minmax(0,1fr) 250px; }
+  .welcome-hero { gap:18px; }
+}
+
+/* Phones: use a compact top navigation instead of a narrow side rail */
+@media (max-width: 760px) {
+  .layout { display:flex; flex-direction:column; width:100%; }
+  .sidebar {
+    order:0; width:100%; min-width:0; height:auto; min-height:0;
+    padding:12px 14px; display:flex; flex-direction:row;
+    align-items:center; justify-content:space-between; gap:8px;
+    border-bottom:1px solid #2a3850;
+  }
+  .brand { flex:0 1 auto; gap:9px; margin:0; min-width:0; }
+  .brand-logo { flex:0 0 40px; width:40px; height:40px; font-size:22px; }
+  .brand b { font-size:14px; white-space:nowrap; }
+  .brand small { font-size:9px; white-space:nowrap; }
+  .side-caption, .sidebar-progress, .sidebar-note { display:none; }
+  .sidebar nav { display:flex; flex:0 0 auto; align-items:center; gap:5px; }
+  .nav-button, .nav-button:not(.selected) {
+    display:flex; width:auto; min-width:42px; margin:0;
+    padding:9px 10px; gap:6px; border-radius:10px;
+    font-size:12px; white-space:nowrap;
+  }
+  .nav-button span { font-size:17px; }
+  .main-area {
+    order:1; width:100%; max-width:100%; margin:0;
+    padding:0 16px; min-width:0;
+  }
+  .topbar {
+    min-height:62px; height:auto; padding:10px 0;
+    gap:10px; flex-wrap:wrap;
+  }
+  .breadcrumb { min-width:0; overflow-wrap:anywhere; }
+  .topbar-actions { display:flex; flex-wrap:wrap; gap:7px; }
+  .theme-toggle { min-height:38px; padding:7px 10px; }
+  .theme-toggle b { display:inline; font-size:11px; }
+  .level-chip { font-size:11px; padding:8px 10px; }
+  .welcome-hero {
+    margin-top:18px; min-height:0; padding:25px 20px;
+    border-radius:17px; display:block;
+  }
+  .welcome-hero h1 { font-size:clamp(23px,6vw,30px); line-height:1.55; }
+  .welcome-hero p { max-width:none; font-size:13px; line-height:1.9; }
+  .hero-visual { display:none; }
+  .overview-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:22px 0; }
+  .overview-row>div:first-child { grid-column:1/-1; width:auto; margin:0 0 4px; }
+  .overview-stat { min-width:0; padding:12px; }
+  .overview-stat b { font-size:20px; }
+  .section-title { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
+  .section-title h2 { font-size:23px; }
+  .search-box { width:100%; min-width:0; height:44px; }
+  .search-box input { flex:1; width:100%; min-width:0; font-size:14px; }
+  .lesson-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .lesson-card { min-height:0; padding:17px; }
+  .lesson-card h3 { font-size:19px; }
+  .lesson-desc { min-height:0; font-size:13px; }
+  .detail-layout { grid-template-columns:minmax(0,1fr); gap:13px; }
+  .detail-aside { grid-row:auto; grid-template-columns:minmax(0,1fr); }
+  .detail-heading { align-items:flex-start; flex-wrap:wrap; gap:10px; }
+  .detail-heading h1 { font-size:clamp(23px,6vw,29px); overflow-wrap:anywhere; }
+  .detail-status { white-space:normal; }
+  .content-panel, .source-panel, .completion-panel, .next-panel, .video-panel {
+    padding:16px; border-radius:13px;
+  }
+  .content-panel h2, .source-panel h3, .completion-panel h3 { font-size:18px; }
+  .content-panel p, .goal-list li { font-size:14px; }
+  .vocab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .vocab-item { padding:11px; min-width:0; }
+  .vocab-item b { font-size:15px; overflow-wrap:anywhere; }
+  .vocab-item span { font-size:13px; }
+  .quiz-option { width:100%; min-height:44px; font-size:14px; }
+  .quiz-footer { align-items:stretch; }
+  .secondary-button { min-height:42px; }
+  .video-panel-heading { align-items:flex-start; flex-direction:column; }
+  .video-live { white-space:normal; }
+  .video-unavailable { align-items:flex-start; }
+  footer { flex-direction:column; gap:7px; padding:17px 0 22px; }
+}
+
+/* Very narrow phones */
+@media (max-width: 420px) {
+  .sidebar { padding:10px; gap:5px; }
+  .brand { gap:7px; }
+  .brand-logo { flex-basis:36px; width:36px; height:36px; }
+  .brand b { font-size:12px; }
+  .brand small { display:none; }
+  .nav-button, .nav-button:not(.selected) { min-width:38px; padding:8px; font-size:11px; }
+  .nav-button span { font-size:15px; }
+  .main-area { padding:0 12px; }
+  .topbar { align-items:flex-start; }
+  .topbar-actions { width:100%; justify-content:space-between; }
+  .theme-toggle b { display:inline; }
+  .welcome-hero { padding:22px 16px; }
+  .welcome-hero h1 { font-size:23px; }
+  .overview-stat { padding:10px; }
+  .vocab-grid { grid-template-columns:minmax(0,1fr); }
+  .detail-heading { flex-direction:column; }
+  .video-unavailable { flex-direction:column; }
+  .quiz-footer { flex-direction:column; }
+}
