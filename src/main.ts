@@ -47,8 +47,8 @@ const STORAGE_KEY = "english-study-progress-v1";
 let completed = new Set<number>(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 let activeLesson: number | null = null;
 let searchTerm = "";
-let selectedAnswer = "";
-let answerChecked = false;
+let selectedAnswers: Record<string,string> = {};
+let checkedAnswers = new Set<string>();
 const THEME_KEY = "english-study-theme-v1";
 let theme: "light" | "dark" = (localStorage.getItem(THEME_KEY) as "light" | "dark") || "light";
 function applyTheme() { document.documentElement.dataset.theme = theme; }
@@ -112,6 +112,7 @@ function lessonVideoView(l: Lesson) {
   return `<article class="video-panel"><div class="video-panel-heading"><div><span class="eyebrow dark">WATCH & LEARN</span><h2>فيديو الدرس</h2><p>${escapeHtml(title)}</p></div><span class="video-live">مصدر تعليمي موثوق</span></div><div class="video-frame"><iframe src="${embedUrl}" title="${escapeAttr(title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-attribution"><span>المصدر: ${escapeHtml(source)}</span><a href="${url}" target="_blank" rel="noopener noreferrer">فتح الفيديو على YouTube ↗</a></div></article>`;
 }
 function lessonView(l: Lesson) {
+  const quizQuestions = [{question:l.question, choices:l.choices, answer:l.answer}, ...(extraQuizQuestions[l.id] || [])];
   return `<section class="lesson-detail"><button class="back-button" id="back-home">→ العودة إلى الدروس</button><div class="detail-heading"><div><span class="eyebrow dark">LESSON ${String(l.id).padStart(2,'0')} · A0 BEGINNER</span><h1>${l.title}</h1><p class="english-title">${l.en} <span>· ${l.duration}</span></p></div><span class="detail-status ${completed.has(l.id)?'finished':''}">${completed.has(l.id)?'✓ مكتمل':'درس جديد'}</span></div>
   ${lessonVideoView(l)}
   <div class="detail-layout"><div class="detail-main"><article class="content-panel"><h2>عن الدرس</h2><p>${l.description}</p><h3>ماذا ستتعلم؟</h3><ul class="goal-list">${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></article>
