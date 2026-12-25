@@ -1448,6 +1448,7 @@ html[data-theme="dark"] footer b,html[data-theme="dark"] .copyright{color:#c2d3e
   footer{gap:8px;padding-bottom:12px}
   .contact-section{padding:13px}
 }
+html[data-theme="dark"] .topbar{background:rgba(18,29,43,.94)}
 @media(max-width:600px){
   .main-area{padding-inline:13px}
   .breadcrumb{max-width:42vw}
