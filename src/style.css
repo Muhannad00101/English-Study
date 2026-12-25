@@ -363,3 +363,20 @@ button, input { max-width:100%; }
 .quiz-option:disabled.incorrect {
   box-shadow: 0 0 0 1px rgba(210, 70, 80, .16);
 }
+
+
+.contact-section{margin:0 0 20px;padding:15px 17px;background:#fff;border:1px solid #edf0f5;border-radius:13px}
+.contact-section details>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#6656c9;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.contact-section details>summary::-webkit-details-marker{display:none}
+.contact-section details>summary span{font-size:10px;font-weight:400;color:#929cad}
+.contact-section form{display:grid;gap:9px;margin-top:15px}
+.suggestion-label{font-size:11px;font-weight:600;color:#566276}
+.contact-section textarea{width:100%;resize:vertical;border:1px solid #e5e9f1;border-radius:9px;padding:12px;background:#f9faff;color:#27334a;font:12px 'IBM Plex Sans Arabic';outline:none}
+.contact-section textarea:focus{border-color:#8975f3;box-shadow:0 0 0 3px #8975f322}
+.suggestion-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.suggestion-actions button:disabled{opacity:.5;cursor:wait}
+#suggestion-status{font-size:10px;color:#31966d}
+.bot-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+html[data-theme="dark"] .contact-section{background:#18243a;border-color:#29364b}
+html[data-theme="dark"] .contact-section textarea{background:#111a2a;border-color:#344158;color:#edf1f8}
+html[data-theme="dark"] .suggestion-label{color:#c4cede}
