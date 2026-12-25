@@ -428,13 +428,3 @@ html[data-theme="dark"] .suggestion-label{color:#c4cede}
 @media(prefers-reduced-motion:reduce){.motion-scene{animation:none;opacity:1;position:relative;display:none}.motion-scene.scene-one{display:flex}.motion-progress span,.motion-orbit,.motion-glow,.motion-word,.motion-title-mark span,.motion-match-arrow{animation:none}}
 html[data-theme="dark"] .motion-lesson{background:#111a2b}
 
-/* Lesson voice narration controls */
-.motion-audio-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.motion-audio-button,.motion-audio-stop{border:0;border-radius:9px;padding:9px 13px;font:600 12px 'IBM Plex Sans Arabic';cursor:pointer}
-.motion-audio-button{background:#7564d7;color:#fff}
-.motion-audio-stop{background:#eef0f6;color:#526078}
-.motion-audio-status{font-size:11px;color:#8994a5}
-.motion-caption{gap:12px;flex-wrap:wrap}
-html[data-theme="dark"] .motion-audio-stop{background:#29364b;color:#e0e7f2}
-html[data-theme="dark"] .motion-audio-status{color:#a6b2c6}
-@media(max-width:600px){.motion-audio-controls{width:100%}.motion-audio-status{width:100%}.motion-audio-button,.motion-audio-stop{flex:1}}
