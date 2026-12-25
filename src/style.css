@@ -1239,3 +1239,97 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .lesson-card,.primary-button,.secondary-button,.complete-button,.lesson-open,.nav-button{transition:none!important;animation:none!important}
  html{scroll-behavior:auto!important}
 }
+
+/* Structured curriculum: preserve the established M-Lingo palette and typography */
+.curriculum-overview{align-items:center}
+.curriculum-section,.curriculum-subpage{padding:30px 0 42px}
+.level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.level-card,.unit-card{min-width:0;background:#fff;border:1px solid #e8ebf2;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 18px #1c2b4510}
+.level-card.is-locked,.unit-card.is-locked{background:#f0f2f6;border-style:dashed;opacity:.82}
+.level-card.is-complete,.unit-card.is-complete{border-color:#c9c0ff}
+.level-card-top,.unit-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.level-code{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:7px 12px;border-radius:9px;background:#eeebff;color:#705fcb;font:800 13px Manrope;direction:ltr}
+.level-lock,.unit-card-top b{font-size:11px;color:#7d8798}
+.level-card h3,.unit-card h3{font-size:18px;line-height:1.45;margin:4px 0 0;color:#182337}
+.level-card>p,.unit-card>p{font-size:12px;line-height:1.9;color:#778398;margin:0;flex:1}
+.level-english{font:700 12px Manrope;color:#7c6bd2;text-align:left}
+.level-progress,.unit-progress{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:#778398;margin-top:8px}
+.level-progress b,.unit-progress b{color:#6e5bd8;font:800 12px Manrope}
+.level-open-button,.unit-open-button{width:100%;border:0;border-radius:10px;padding:12px 14px;background:#6e5bd8;color:#fff;font:700 12px 'IBM Plex Sans Arabic';cursor:pointer}
+.level-open-button span{padding-inline-start:8px}
+.level-open-button:disabled,.unit-open-button:disabled{background:#dce0e8;color:#8993a3;cursor:not-allowed}
+.level-lock-note{font-size:10px;color:#8c96a7;text-align:center}
+.curriculum-subpage>.back-button{margin-bottom:20px}
+.curriculum-page-heading{display:flex;align-items:center;gap:16px;margin:8px 0 16px}
+.curriculum-page-heading>div:nth-child(2){min-width:0;flex:1}
+.curriculum-page-heading h1{font-size:27px;line-height:1.4;margin:5px 0}
+.curriculum-page-heading p{font-size:12px;color:#7f8a9b;margin:0}
+.curriculum-total{min-width:92px;padding:12px;background:#fff;border:1px solid #e8ebf2;border-radius:12px;text-align:center}
+.curriculum-total b,.curriculum-total small{display:block}
+.curriculum-total b{font:800 19px Manrope;color:#6e5bd8}
+.curriculum-total small{font-size:10px;color:#8993a3;margin-top:4px}
+.curriculum-description{font-size:13px;line-height:2;color:#778398;margin:0 0 18px}
+.outcomes-panel{background:#fff;border:1px solid #e8ebf2;border-radius:14px;padding:18px 20px;margin:22px 0}
+.outcomes-panel h3{font-size:14px;margin:0 0 12px}
+.outcomes-panel ul{margin:0;padding-right:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px}
+.outcomes-panel li{font-size:12px;line-height:1.8;color:#667389}
+.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.unit-card{padding:19px}
+.unit-card-top span{font:700 11px Manrope;color:#6e5bd8}
+.unit-card-top b{font-weight:600}
+.unit-completion-note{margin-top:22px;padding:15px 18px;border-radius:12px;background:#eeebff;color:#6255ad;font-size:12px;line-height:1.8}
+.curriculum-search-results{padding-top:10px}
+.lesson-card.is-locked{opacity:.72;background:#f3f4f7}
+.lesson-open:disabled{background:#dce0e8;color:#8993a3;cursor:not-allowed}
+.lesson-location{display:block;margin-top:8px;color:#8993a3;font-size:10px}
+.lesson-teaching-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.teaching-card{min-width:0;padding:17px;background:#fff;border:1px solid #e8ebf2;border-radius:13px}
+.teaching-step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#eeebff;color:#705fcb;font:800 11px Manrope}
+.teaching-card h4{font-size:14px;margin:10px 0 7px}
+.teaching-card>p{font-size:12px;line-height:2;color:#667389;margin:0 0 12px}
+.teaching-example{display:flex;flex-direction:column;gap:5px;padding:11px 12px;margin-top:9px;background:#f6f7fb;border-radius:9px}
+.teaching-example b{font:700 12px Manrope;color:#51439c;text-align:left}
+.teaching-example span{font-size:12px;color:#334158}
+.teaching-example small{font-size:10px;line-height:1.7;color:#8a94a5}
+.common-mistakes{margin:18px 0;padding:17px;background:#f7f6ff;border:1px solid #e6e1ff;border-radius:13px}
+.common-mistakes>h4{font-size:13px;margin:0 0 12px;color:#50438f}
+.common-mistake-card{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:11px 0;border-top:1px solid #e8e4fa}
+.common-mistake-card>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.common-mistake-card small{font-size:10px;color:#8b94a5}
+.common-mistake-card del,.common-mistake-card b{font:700 12px Manrope;overflow-wrap:anywhere;text-align:left}
+.common-mistake-card del{color:#a36c72}
+.common-mistake-card b{color:#51439c}
+.common-mistake-card p{grid-column:1/-1;font-size:11px;line-height:1.8;color:#69758a;margin:0}
+.completion-requirements{display:block;margin-top:9px;color:#8a94a5;font-size:10px;line-height:1.7}
+#mark-complete:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.level-grid,.unit-grid{grid-template-columns:1fr}.outcomes-panel ul{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .curriculum-section,.curriculum-subpage{padding:22px 0 30px}
+ .level-grid,.unit-grid{grid-template-columns:1fr;gap:12px}
+ .level-card,.unit-card{padding:17px}
+ .curriculum-page-heading{align-items:flex-start;flex-wrap:wrap}
+ .curriculum-page-heading>div:nth-child(2){flex:1 1 calc(100% - 80px)}
+ .curriculum-page-heading h1{font-size:21px}
+ .curriculum-total{margin-inline-start:auto}
+ .outcomes-panel ul{grid-template-columns:1fr}
+ .lesson-teaching-grid{grid-template-columns:1fr}
+ .common-mistake-card{grid-template-columns:1fr}
+ .common-mistake-card p{grid-column:auto}
+ .curriculum-overview{flex-wrap:wrap}
+}
+@media(max-width:420px){
+ .curriculum-page-heading h1{font-size:19px}
+ .level-card h3,.unit-card h3{font-size:16px}
+ .teaching-card{padding:14px}
+ .curriculum-total{min-width:76px;padding:9px}
+}
+[data-theme="dark"] .level-card,[data-theme="dark"] .unit-card,[data-theme="dark"] .curriculum-total,[data-theme="dark"] .outcomes-panel,[data-theme="dark"] .teaching-card{background:#1a2639;border-color:#2a3850;color:#eef1f7}
+[data-theme="dark"] .level-card h3,[data-theme="dark"] .unit-card h3,[data-theme="dark"] .curriculum-page-heading h1,[data-theme="dark"] .outcomes-panel h3,[data-theme="dark"] .teaching-card h4{color:#eef1f7}
+[data-theme="dark"] .level-card>p,[data-theme="dark"] .unit-card>p,[data-theme="dark"] .curriculum-description,[data-theme="dark"] .outcomes-panel li,[data-theme="dark"] .teaching-card>p{color:#aab5c6}
+[data-theme="dark"] .teaching-example{background:#202d42}
+[data-theme="dark"] .teaching-example span{color:#e1e7f2}
+[data-theme="dark"] .common-mistakes{background:#24243b;border-color:#3c3764}
+[data-theme="dark"] .common-mistake-card{border-color:#3c3764}
+[data-theme="dark"] .common-mistake-card p{color:#b3bed0}
+[data-theme="dark"] .level-card.is-locked,[data-theme="dark"] .unit-card.is-locked,[data-theme="dark"] .lesson-card.is-locked{background:#171f30}
+[data-theme="dark"] .level-open-button:disabled,[data-theme="dark"] .unit-open-button:disabled,[data-theme="dark"] .lesson-open:disabled{background:#39465b;color:#9aa6b8}
