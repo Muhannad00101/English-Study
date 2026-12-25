@@ -395,7 +395,7 @@ html[data-theme="dark"] .suggestion-label{color:#c4cede}
 .orbit-two{width:410px;height:410px;border-style:dashed;animation:motionOrbit 38s linear infinite reverse}
 .motion-scenes{position:absolute;inset:0}
 .motion-scene{position:absolute;inset:0;padding:38px 7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;animation:motionScene 32s infinite;pointer-events:none}
-.scene-one{animation-delay:0s}.scene-two{animation-delay:8s}.scene-three{animation-delay:16s}.scene-four{animation-delay:24s}
+.scene-one{animation-delay:0s}.scene-two{animation-delay:-8s}.scene-three{animation-delay:-16s}.scene-four{animation-delay:-24s}
 .motion-step{position:absolute;top:18px;right:20px;font-size:9px;letter-spacing:1.5px;color:#8795b2;font-weight:800}
 .motion-overline{font-size:10px;letter-spacing:3px;color:#9f95f5;font-weight:800;margin-bottom:13px}
 .motion-scene h2{font-size:clamp(22px,4vw,34px);color:#fff;margin:0 0 8px;font-weight:800}
