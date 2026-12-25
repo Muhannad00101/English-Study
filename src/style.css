@@ -572,3 +572,32 @@ html[data-theme="dark"] .explainer-lesson{background:linear-gradient(145deg,#050
 .explainer-audio-heading small{margin-top:4px;font-size:11px;color:var(--muted,#92909f)}
 .explainer-audio audio{display:block;width:min(100%,360px);height:40px}
 @media(max-width:600px){.explainer-audio{align-items:stretch;flex-direction:column;gap:12px;padding:13px}.explainer-audio audio{width:100%}}
+
+
+/* Full alphabet lesson: display all 26 letters in a compact, scrollable teaching grid */
+.alphabet-word-list{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  max-height:218px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:4px 7px 6px 2px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(169,151,255,.55) rgba(255,255,255,.06);
+}
+.alphabet-word-list .explain-word{
+  min-height:48px;
+  padding:7px 8px;
+  gap:7px;
+  animation-duration:4.5s;
+}
+.alphabet-word-list .explain-word-icon{
+  width:29px;height:29px;flex-basis:29px;border-radius:9px;font-size:12px;
+}
+.alphabet-word-list .explain-word b{font-size:12px}
+.alphabet-word-list .explain-word small{font-size:10px}
+.alphabet-word-list .explain-word em{font-size:9px}
+@media(max-width:700px){
+  .alphabet-word-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:215px;gap:6px}
+  .alphabet-word-list .explain-word{padding:6px;gap:6px}
+  .alphabet-word-list .explain-word-icon{width:26px;height:26px;flex-basis:26px}
+}
