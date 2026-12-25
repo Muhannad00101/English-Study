@@ -343,3 +343,23 @@ button, input { max-width:100%; }
   .video-unavailable { flex-direction:column; }
   .quiz-footer { flex-direction:column; }
 }
+
+
+/* Locked quiz answers after submission */
+.quiz-option:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  pointer-events: none;
+  filter: saturate(.9);
+}
+.quiz-feedback {
+  display: block;
+  font-weight: 700;
+  line-height: 1.8;
+}
+.quiz-option:disabled.correct {
+  box-shadow: 0 0 0 1px rgba(36, 160, 105, .16);
+}
+.quiz-option:disabled.incorrect {
+  box-shadow: 0 0 0 1px rgba(210, 70, 80, .16);
+}
