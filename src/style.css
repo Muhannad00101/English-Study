@@ -561,3 +561,14 @@ html[data-theme="dark"] .glossary-results-head span{color:#a3a3a3}
 @media(max-width:700px){.explainer-lesson{padding:12px;border-radius:15px}.explainer-stage{height:370px}.explainer-scene{padding:34px 5%}.explainer-header{align-items:flex-start;flex-direction:column;gap:6px}.explainer-caption{font-size:10px}.explain-intro{grid-template-columns:1fr;gap:8px;text-align:center}.explain-intro .explain-step{grid-column:1}.explain-intro .explain-copy{grid-column:1;grid-row:3;text-align:center}.explain-intro-art{grid-column:1;grid-row:2;width:115px;height:115px}.explain-art-symbol{width:72px;height:72px;border-radius:20px;font-size:32px}.explain-art-ring{inset:8px}.explain-copy p{font-size:11px;line-height:1.7}.explain-word-list{gap:7px;margin-top:13px}.explain-word{padding:9px 7px;gap:7px}.explain-word-icon{width:28px;height:28px;flex-basis:28px;font-size:11px}.explain-word b{font-size:12px}.explain-word small{font-size:10px}.explain-word em{font-size:9px}.explain-connection .explain-flow{gap:8px;margin:18px 0 10px}.explain-node{padding:14px 7px}.explain-node b{font-size:14px}.explain-flow-arrow{font-size:20px}.explain-example{padding:13px;margin:13px 0 10px}.explain-example p{font-size:12px}.explain-recap{gap:7px}.explain-recap b{font-size:10px}.explain-step{right:13px}.explainer-watermark{right:12px}}
 @media(prefers-reduced-motion:reduce){.explainer-scene{animation:none;opacity:0}.explainer-scene.explain-intro{opacity:1}.explainer-timeline span,.explainer-orbit,.explain-art-ring,.explain-art-symbol,.explain-word,.explain-node,.explain-flow-arrow{animation:none}}
 html[data-theme="dark"] .explainer-lesson{background:linear-gradient(145deg,#050505,#101018 72%,#0b1218)}
+
+
+/* M-Lingo lesson narration player */
+.explainer-audio{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 0;padding:15px 18px;border:1px solid var(--border,rgba(120,110,160,.18));border-radius:16px;background:var(--surface,rgba(255,255,255,.045))}
+.explainer-audio-heading{display:flex;align-items:center;gap:11px;min-width:0}
+.explainer-audio-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:rgba(124,92,255,.14);color:#9a83ff;font-size:22px}
+.explainer-audio-heading b,.explainer-audio-heading small{display:block}
+.explainer-audio-heading b{font-size:13px;font-weight:800;color:var(--text,#f5f3ff)}
+.explainer-audio-heading small{margin-top:4px;font-size:11px;color:var(--muted,#92909f)}
+.explainer-audio audio{display:block;width:min(100%,360px);height:40px}
+@media(max-width:600px){.explainer-audio{align-items:stretch;flex-direction:column;gap:12px;padding:13px}.explainer-audio audio{width:100%}}
