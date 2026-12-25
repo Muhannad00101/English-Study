@@ -275,11 +275,12 @@ function bindEvents() {
     }finally{submit.disabled=false;}
   });
   document.querySelector("#theme-toggle")?.addEventListener("click",()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,theme);render();});
-  document.querySelector('#nav-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();});
-  document.querySelector('#nav-lessons')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'});});
+  document.querySelector('#nav-home')?.addEventListener('click',()=>{activeLesson=null;activeLevelId=null;activeUnitId=null;activeSection='home';render();});
+  document.querySelector('#nav-lessons')?.addEventListener('click',()=>{activeLesson=null;activeLevelId=null;activeUnitId=null;activeSection='home';render();document.querySelector('#curriculum-levels')?.scrollIntoView({behavior:'smooth'});});
   document.querySelector('#nav-dictionary')?.addEventListener('click',()=>{activeLesson=null;activeSection='dictionary';render();});
   document.querySelector('#nav-saved')?.addEventListener('click',()=>{activeLesson=null;activeSection='saved';render();});
   document.querySelector('#continue-lesson')?.addEventListener('click',()=>openLesson(lastLesson));
+  document.querySelector('#jump-levels')?.addEventListener('click',()=>document.querySelector('#curriculum-levels')?.scrollIntoView({behavior:'smooth'}));
   document.querySelectorAll<HTMLButtonElement>('[data-save]').forEach(el=>el.addEventListener('click',event=>{event.stopPropagation();const id=Number(el.dataset.save);if(savedLessons.has(id))savedLessons.delete(id);else savedLessons.add(id);saveBookmarks();render();}));
   document.querySelectorAll<HTMLButtonElement>('[data-reset-quiz]').forEach(el=>el.addEventListener('click',()=>{const id=Number(el.dataset.resetQuiz);Object.keys(selectedAnswers).filter(k=>k.startsWith(id+'-')).forEach(k=>delete selectedAnswers[k]);[...checkedAnswers].filter(k=>k.startsWith(id+'-')).forEach(k=>checkedAnswers.delete(k));saveQuizProgress();render();}));
 
@@ -314,6 +315,10 @@ function bindEvents() {
 
   document.querySelector('#jump-lessons')?.addEventListener('click',()=>document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'}));
   document.querySelector('#back-home')?.addEventListener('click',()=>{activeLesson=null;activeSection='home';render();});
+  document.querySelector('#back-levels')?.addEventListener('click',()=>{activeLevelId=null;activeUnitId=null;activeLesson=null;render();});
+  document.querySelector('#back-units')?.addEventListener('click',()=>{activeUnitId=null;activeLesson=null;render();});
+  document.querySelectorAll<HTMLButtonElement>('[data-level]').forEach(button=>button.addEventListener('click',()=>{const id=Number(button.dataset.level);if(!isLevelUnlocked(id))return;activeLevelId=id;activeUnitId=null;activeLesson=null;render();window.scrollTo({top:0,behavior:'smooth'});}));
+  document.querySelectorAll<HTMLButtonElement>('[data-unit]').forEach(button=>button.addEventListener('click',()=>{const id=Number(button.dataset.unit);if(activeLevelId===null||!isUnitUnlocked(activeLevelId,id))return;activeUnitId=id;activeLesson=null;render();window.scrollTo({top:0,behavior:'smooth'});}));
   document.querySelectorAll<HTMLElement>('[data-open]').forEach(el=>el.addEventListener('click',()=>openLesson(Number(el.dataset.open))));
   document.querySelector('#glossary-search')?.addEventListener('input',e=>{glossarySearch=(e.target as HTMLInputElement).value;glossaryPage=0;render();const input=document.querySelector<HTMLInputElement>('#glossary-search');input?.focus();input?.setSelectionRange(glossarySearch.length,glossarySearch.length);});
   document.querySelectorAll<HTMLButtonElement>('[data-glossary-category]').forEach(el=>el.addEventListener('click',()=>{glossaryCategory=el.dataset.glossaryCategory||'All';glossaryPage=0;render();}));
@@ -321,8 +326,8 @@ function bindEvents() {
   document.querySelector('#lesson-search')?.addEventListener('input',e=>{searchTerm=(e.target as HTMLInputElement).value;const pos=(e.target as HTMLInputElement).selectionStart;render();const input=document.querySelector<HTMLInputElement>('#lesson-search');input?.focus();input?.setSelectionRange(pos,pos);});
   document.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.question||'';if(!key||checkedAnswers.has(key))return;selectedAnswers[key]=el.dataset.choice||'';saveQuizProgress();render();}));
   document.querySelectorAll<HTMLButtonElement>('[data-check-question]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.checkQuestion||'';if(!key||!selectedAnswers[key]||checkedAnswers.has(key))return;const [lessonId,index]=key.split('-').map(Number);const lesson=lessons.find(l=>l.id===lessonId);const questions=unitReviewQuestionBanks[lessonId]||(lessonId===15?unitOneReviewQuestions:[{answer:lesson?.answer},...(extraQuizQuestions[lessonId]||[])]);const q=questions[index];checkedAnswers.add(key);saveQuizProgress();saveLearningActivity();render();}));
-  document.querySelector('#mark-complete')?.addEventListener('click',()=>{if(activeLesson===null)return;if(completed.has(activeLesson))completed.delete(activeLesson);else{completed.add(activeLesson);saveLearningActivity();}saveProgress();render();});
-  document.querySelector('#next-lesson')?.addEventListener('click',()=>{if(activeLesson!==null&&activeLesson<lessons.length){activeLesson++;lastLesson=activeLesson;localStorage.setItem(LAST_LESSON_KEY,String(lastLesson));render();window.scrollTo({top:0,behavior:'smooth'});}});
+  document.querySelector('#mark-complete')?.addEventListener('click',()=>{if(activeLesson===null)return;const id=activeLesson;const current=lessons.find(l=>l.id===id);if(!current)return;const quiz=current.questions||unitReviewQuestionBanks[id]||(id===15?unitOneReviewQuestions:[{question:current.question,choices:current.choices,answer:current.answer},...(extraQuizQuestions[id]||[])]);const stages=learningStageProgress[String(id)]||[];const ready=stages.length>=4&&quiz.every((q,i)=>checkedAnswers.has(id+'-'+i));if(completed.has(id))completed.delete(id);else{if(!ready)return;completed.add(id);saveLearningActivity();}saveProgress();render();});
+  document.querySelector('#next-lesson')?.addEventListener('click',()=>{const button=document.querySelector<HTMLButtonElement>('#next-lesson');const next=Number(button?.dataset.nextId);if(next)openLesson(next);});
 }
 function escapeHtml(s:string){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));}
 function escapeAttr(s:string){return escapeHtml(s);}
