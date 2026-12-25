@@ -269,7 +269,8 @@ function bindEvents() {
     try{
       const data=new FormData(form);
       const response=await fetch('/api/suggestions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({suggestion:String(data.get('suggestion')||''),website:String(data.get('website')||'')})});
-      if(!response.ok)throw new Error('Submission failed');
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(typeof result.error==='string'?result.error:'تعذّر إرسال الاقتراح.');
       form.reset();status.textContent='شكراً لك! وصل اقتراحك بنجاح.';
     }catch{
       status.textContent='تعذّر الإرسال حالياً. حاول مرة أخرى لاحقاً.';
