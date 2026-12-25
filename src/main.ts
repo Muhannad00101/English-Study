@@ -91,7 +91,6 @@ let lastLesson = readStored<number>(LAST_LESSON_KEY,0);
 let studyStreak = readStored<number>(STREAK_KEY,0);
 function saveQuizProgress(){localStorage.setItem(QUIZ_STORAGE_KEY,JSON.stringify(selectedAnswers));localStorage.setItem(QUIZ_STORAGE_KEY+"-checked",JSON.stringify([...checkedAnswers]));}
 function saveLearningActivity(){const today=new Date();const date=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');const previous=localStorage.getItem(STREAK_KEY+"-date");if(previous!==date){const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);const y=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,'0'),String(yesterday.getDate()).padStart(2,'0')].join('-');studyStreak=previous===y?studyStreak+1:1;localStorage.setItem(STREAK_KEY+"-date",date);localStorage.setItem(STREAK_KEY,String(studyStreak));}}
-saveLearningActivity();
 const THEME_KEY = "english-study-theme-v1";
 let theme: "light" | "dark" = (localStorage.getItem(THEME_KEY) as "light" | "dark") || "light";
 const LANGUAGE_KEY="english-study-language-v1";
@@ -104,7 +103,7 @@ function applyTheme() { document.documentElement.dataset.theme = theme; applyLan
 
 function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); }
 function saveBookmarks(){localStorage.setItem(SAVED_LESSONS_KEY,JSON.stringify([...savedLessons]));}
-function openLesson(id:number){if(!Number.isInteger(id)||id<1||id>lessons.length)return;activeLesson=id;activeSection='home';lastLesson=id;localStorage.setItem(LAST_LESSON_KEY,String(id));render();window.scrollTo({top:0,behavior:'smooth'});}
+function openLesson(id:number){if(!Number.isInteger(id)||id<1||id>lessons.length)return;activeLesson=id;activeSection='home';lastLesson=id;localStorage.setItem(LAST_LESSON_KEY,String(id));saveLearningActivity();render();window.scrollTo({top:0,behavior:'smooth'});}
 function progressPercent() { return Math.round((completed.size / lessons.length) * 100); }
 function render() {
   applyTheme();
@@ -223,7 +222,7 @@ function bindEvents() {
   document.querySelectorAll<HTMLButtonElement>('[data-glossary-category]').forEach(el=>el.addEventListener('click',()=>{glossaryCategory=el.dataset.glossaryCategory||'All';render();}));
   document.querySelector('#lesson-search')?.addEventListener('input',e=>{searchTerm=(e.target as HTMLInputElement).value;const pos=(e.target as HTMLInputElement).selectionStart;render();const input=document.querySelector<HTMLInputElement>('#lesson-search');input?.focus();input?.setSelectionRange(pos,pos);});
   document.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.question||'';if(!key||checkedAnswers.has(key))return;selectedAnswers[key]=el.dataset.choice||'';saveQuizProgress();render();}));
-  document.querySelectorAll<HTMLButtonElement>('[data-check-question]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.checkQuestion||'';if(!key||!selectedAnswers[key]||checkedAnswers.has(key))return;const [lessonId,index]=key.split('-').map(Number);const lesson=lessons.find(l=>l.id===lessonId);const questions=unitReviewQuestionBanks[lessonId]||(lessonId===15?unitOneReviewQuestions:[{answer:lesson?.answer},...(extraQuizQuestions[lessonId]||[])]);const q=questions[index];checkedAnswers.add(key);saveQuizProgress();render();}));
+  document.querySelectorAll<HTMLButtonElement>('[data-check-question]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.checkQuestion||'';if(!key||!selectedAnswers[key]||checkedAnswers.has(key))return;const [lessonId,index]=key.split('-').map(Number);const lesson=lessons.find(l=>l.id===lessonId);const questions=unitReviewQuestionBanks[lessonId]||(lessonId===15?unitOneReviewQuestions:[{answer:lesson?.answer},...(extraQuizQuestions[lessonId]||[])]);const q=questions[index];checkedAnswers.add(key);saveQuizProgress();saveLearningActivity();render();}));
   document.querySelector('#mark-complete')?.addEventListener('click',()=>{if(activeLesson===null)return;if(completed.has(activeLesson))completed.delete(activeLesson);else{completed.add(activeLesson);saveLearningActivity();}saveProgress();render();});
   document.querySelector('#next-lesson')?.addEventListener('click',()=>{if(activeLesson!==null&&activeLesson<lessons.length){activeLesson++;lastLesson=activeLesson;localStorage.setItem(LAST_LESSON_KEY,String(lastLesson));render();window.scrollTo({top:0,behavior:'smooth'});}});
 }
