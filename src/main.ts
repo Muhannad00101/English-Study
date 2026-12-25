@@ -88,7 +88,7 @@ let savedLessons = new Set<number>(readStored<number[]>(SAVED_LESSONS_KEY,[]).fi
 let lastLesson = readStored<number>(LAST_LESSON_KEY,0);
 let studyStreak = readStored<number>(STREAK_KEY,0);
 function saveQuizProgress(){localStorage.setItem(QUIZ_STORAGE_KEY,JSON.stringify(selectedAnswers));localStorage.setItem(QUIZ_STORAGE_KEY+"-checked",JSON.stringify([...checkedAnswers]));}
-function saveLearningActivity(){const today=new Date();const date=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');const previous=localStorage.getItem(STREAK_KEY+"-date");if(previous!==date){const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);const y=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,'0'),String(yesterday.getDate()).join('-');studyStreak=previous===y?studyStreak+1:1;localStorage.setItem(STREAK_KEY+"-date",date);localStorage.setItem(STREAK_KEY,String(studyStreak));}}
+function saveLearningActivity(){const today=new Date();const date=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');const previous=localStorage.getItem(STREAK_KEY+"-date");if(previous!==date){const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);const y=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,'0'),String(yesterday.getDate()).padStart(2,'0')].join('-');studyStreak=previous===y?studyStreak+1:1;localStorage.setItem(STREAK_KEY+"-date",date);localStorage.setItem(STREAK_KEY,String(studyStreak));}}
 saveLearningActivity();
 const THEME_KEY = "english-study-theme-v1";
 let theme: "light" | "dark" = (localStorage.getItem(THEME_KEY) as "light" | "dark") || "light";
