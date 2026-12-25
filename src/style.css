@@ -601,3 +601,10 @@ html[data-theme="dark"] .explainer-lesson{background:linear-gradient(145deg,#050
   .alphabet-word-list .explain-word{padding:6px;gap:6px}
   .alphabet-word-list .explain-word-icon{width:26px;height:26px;flex-basis:26px}
 }
+
+
+.quiz-result{margin-top:24px;padding:22px;border:1px solid var(--border-color);border-radius:16px;background:var(--panel-bg);text-align:center}
+.quiz-result>strong{display:block;font-size:1.1rem}
+.quiz-result-score{margin:10px 0;font-size:2.4rem;font-weight:800;color:var(--primary)}
+.quiz-result-score span{font-size:1.5rem;opacity:.65}
+.quiz-result p{margin:0;color:var(--muted)}
