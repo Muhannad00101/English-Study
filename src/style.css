@@ -1367,6 +1367,8 @@ html[data-theme="dark"] .content-panel p,html[data-theme="dark"] .source-panel p
 html[data-theme="dark"] .contact-section textarea{background:#102126;border-color:#365152;color:var(--ml-ink)}
 html[data-theme="dark"] footer{border-color:var(--ml-line);color:#8ca59e}
 html[data-theme="dark"] footer b,html[data-theme="dark"] .copyright{color:#a9c7bd}
+html[data-theme="dark"] .topbar{background:rgba(16,28,32,.94)}
+html[data-theme="dark"] .hero-meta{color:#b4c9bd}
 @media(max-width:1100px){
   .main-area{padding:0 28px}
   .sidebar{width:226px;padding-inline:14px}
