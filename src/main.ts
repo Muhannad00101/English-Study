@@ -92,9 +92,9 @@ function render() {
     <aside class="sidebar">
       <div class="brand"><div class="brand-logo">E</div><div><b>English Study</b><small>تعلّم الإنجليزية خطوة بخطوة</small></div></div>
       <div class="side-caption">مساحة التعلّم</div>
-      <button class="nav-button ${activeLesson===null?'selected':''}" id="nav-home"><span>⌂</span> الرئيسية</button>
-      <button class="nav-button ${activeLesson!==null?'selected':''}" id="nav-lessons"><span>▤</span> الدروس</button>
-      <button class="nav-button ${activeSection === "dictionary" ? "selected" : ""}" id="nav-dictionary"><span>⌕</span> القاموس</button>
+      <button class="nav-button ${activeSection==='home'&&activeLesson===null?'selected':''}" id="nav-home"><span>⌂</span> الرئيسية</button>
+      <button class="nav-button ${activeSection==='home'&&activeLesson!==null?'selected':''}" id="nav-lessons"><span>▤</span> الدروس</button>
+      <button class="nav-button ${activeSection === "dictionary" ? "selected" : ""}" id="nav-dictionary"><span>⌕</span> ${language==="ar"?"القاموس":"Dictionary"}</button>
       <div class="sidebar-progress"><div class="progress-label"><span>تقدمك في A0</span><b>${progressPercent()}%</b></div><div class="progress-track"><i style="width:${progressPercent()}%"></i></div><small>${completed.size} من ${lessons.length} درساً مكتملًا</small></div>
       <div class="sidebar-note"><span>✦</span><div><b>استمر بالتعلّم</b><small>القليل يومياً يصنع فرقاً كبيراً.</small></div></div>
     </aside>
