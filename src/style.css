@@ -1444,3 +1444,76 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .level-card,.unit-card,.progress-track>i,.level-open-button,.unit-open-button{transition:none}
  .level-card.is-unlocked:hover,.unit-card:not(.is-locked):hover,.level-open-button:hover:not(:disabled),.unit-open-button:hover:not(:disabled){transform:none}
 }
+
+
+/* In-lesson navigation: clear wayfinding for long, multi-stage lessons */
+.lesson-jump-nav{
+  position:sticky;
+  top:8px;
+  z-index:18;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:100%;
+  margin:0 0 18px;
+  padding:8px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:none;
+  border:1px solid var(--ml-line);
+  border-radius:13px;
+  background:color-mix(in srgb,var(--ml-surface) 94%,transparent);
+  box-shadow:0 7px 20px rgba(28,36,58,.08);
+  backdrop-filter:blur(12px);
+}
+.lesson-jump-nav::-webkit-scrollbar{display:none}
+.lesson-jump-nav a{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+  padding:7px 13px;
+  border:1px solid transparent;
+  border-radius:9px;
+  color:var(--ml-muted);
+  font-size:11px;
+  font-weight:700;
+  line-height:1.4;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.lesson-jump-nav a:hover{
+  color:var(--ml-primary);
+  border-color:var(--ml-line);
+  background:var(--ml-surface);
+}
+.lesson-jump-nav a:active{transform:scale(.97)}
+.lesson-jump-nav a:focus-visible{
+  outline:2px solid var(--ml-primary);
+  outline-offset:2px;
+}
+#visual-explainer,#learning-path,#lesson-quiz,#lesson-notes-panel,#lesson-finish{
+  scroll-margin-top:76px;
+}
+html[data-theme="dark"] .lesson-jump-nav{
+  box-shadow:0 8px 24px rgba(0,0,0,.24);
+}
+@media(max-width:760px){
+  .lesson-jump-nav{
+    top:6px;
+    gap:5px;
+    margin-bottom:14px;
+    padding:6px;
+    border-radius:11px;
+  }
+  .lesson-jump-nav a{
+    min-height:38px;
+    padding:8px 11px;
+    font-size:10px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .lesson-jump-nav a{transition:none}
+}
