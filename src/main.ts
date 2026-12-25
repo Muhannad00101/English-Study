@@ -148,8 +148,7 @@ function lessonVideoView(l: Lesson) {
       </div>
       <div class="explainer-timeline"><span></span></div><div class="explainer-watermark">M-LINGO <b>•</b></div>
     </div>
-    <div class="explainer-caption"><span>شرح توضيحي متحرك من إعداد M-Lingo</span><span>تعليق صوتي للدرس</span></div>
-    <div class="explainer-audio"><div class="explainer-audio-heading"><span class="explainer-audio-icon" aria-hidden="true">♫</span><div><b>استمع إلى شرح الدرس</b><small>تعليق صوتي عربي مع نطق الأمثلة الإنجليزية</small></div></div><audio controls preload="none" src="/audio/lesson-${l.id}.mp3" aria-label="التعليق الصوتي للدرس ${l.id}">متصفحك لا يدعم تشغيل الصوت.</audio></div>
+    <div class="explainer-caption"><span>شرح توضيحي متحرك من إعداد M-Lingo</span><span>شرح مرئي بدون صوت</span></div>
   </article>`;
 }
 function lessonView(l: Lesson) {
