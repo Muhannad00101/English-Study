@@ -859,3 +859,17 @@ html[data-theme="dark"] .saved-total{background:#29233f;color:#c6bbff}
  .detail-save{width:34px;height:34px}
  .saved-count{min-width:17px;height:17px;margin:2px 0 0}
 }
+
+
+/* Personal lesson notebook */
+.notes-panel{background:linear-gradient(145deg,#fff,#fbfaff)}
+.notes-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.notes-head h2{margin:0 0 5px}
+.notes-head p{margin:0;color:var(--ml-muted);font-size:12px;line-height:1.8}
+.notes-head>span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f0edff;color:#705fd5;font-size:19px}
+.notes-panel textarea{display:block;width:100%;min-height:105px;resize:vertical;padding:13px 14px;border:1px solid var(--ml-line);border-radius:12px;background:#fafaff;color:var(--ml-ink);font:inherit;font-size:13px;line-height:1.9;outline:none}
+.notes-panel textarea:focus{border-color:#a99bf5;box-shadow:0 0 0 4px rgba(117,100,223,.08)}
+.notes-panel>small{display:block;margin-top:8px;color:#32977e;font-size:10px}
+html[data-theme="dark"] .notes-panel{background:linear-gradient(145deg,#171823,#14151f);border-color:#292a38}
+html[data-theme="dark"] .notes-head>span{background:#29233f;color:#c6bbff}
+html[data-theme="dark"] .notes-panel textarea{background:#10111a;border-color:#303142;color:#f1efff}
