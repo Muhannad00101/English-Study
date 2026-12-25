@@ -1145,3 +1145,97 @@ html[data-theme="dark"] .glossary-pagination button{background:#151515;border-co
  .interactive-stage .visual-controls>button{padding:7px 5px;font-size:9px}
  .interactive-stage .visual-step-dots button{width:20px;height:20px;flex-basis:20px}
 }
+
+
+/* M-Lingo UX refinement — preserve the existing visual identity and theme */
+.layout{align-items:stretch}
+.sidebar{position:sticky;top:0;height:100vh;min-height:100vh;align-self:flex-start;overflow-y:auto;overscroll-behavior:contain}
+.main-area{min-width:0}
+.topbar{gap:16px}
+.topbar-actions{min-width:0;flex-wrap:wrap}
+.breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-grid{grid-auto-rows:1fr;align-items:stretch}
+.lesson-card{display:flex;flex-direction:column;min-width:0}
+.lesson-card .lesson-desc{flex:1 0 auto}
+.lesson-card .lesson-open{align-self:flex-start;margin-top:auto;padding-top:5px}
+.lesson-card:focus-within{outline:2px solid #8975f3;outline-offset:3px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #8975f3;outline-offset:3px}
+.welcome-hero,.content-panel,.source-panel,.completion-panel,.next-panel,.lesson-card{scroll-margin-top:90px}
+.detail-layout{min-width:0}
+.detail-main,.detail-aside{min-width:0}
+.content-panel,.source-panel,.completion-panel,.next-panel{overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .main-area{min-width:0}
+ .topbar{align-items:center}
+ .detail-layout{grid-template-columns:minmax(0,1fr) minmax(220px,260px)}
+}
+@media(max-width:760px){
+ .layout{display:block;min-height:100vh}
+ .sidebar{
+  position:fixed;inset:auto 0 0;width:100%;height:auto;min-height:0;
+  z-index:50;display:flex;flex-direction:row;align-items:stretch;justify-content:space-around;
+  gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  overflow:visible;border-radius:0;
+ }
+ .sidebar .brand,.sidebar .side-caption,.sidebar .sidebar-progress,.sidebar .sidebar-note{display:none}
+ .sidebar .nav-button{
+  display:flex!important;flex:1 1 0;min-width:0;min-height:48px;
+  flex-direction:column;justify-content:center;align-items:center;gap:2px;
+  margin:0;padding:5px 3px;border-radius:10px;
+  font-size:10px;line-height:1.25;white-space:nowrap;
+ }
+ .sidebar .nav-button span{font-size:18px;line-height:1.1}
+ .sidebar .nav-button .saved-count{display:none}
+ .main-area{width:100%;max-width:none;margin:0;padding:0 16px calc(94px + env(safe-area-inset-bottom))}
+ .topbar{height:auto;min-height:60px;padding:10px 0;gap:8px}
+ .topbar-actions{gap:6px;flex-wrap:nowrap}
+ .topbar-actions .level-chip{display:none}
+ .theme-toggle{padding:8px 10px;gap:0}
+ .theme-toggle b{display:none}
+ .language-toggle{min-width:42px}
+ .breadcrumb{font-size:11px;max-width:40%}
+ .welcome-hero{margin-top:18px;min-height:0;gap:18px}
+ .hero-content{min-width:0}
+ .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+ .overview-row{align-items:stretch}
+ .overview-row>div:first-child{flex:1 0 100%}
+ .overview-stat{min-width:0;flex:1 1 0}
+ .section-title{width:100%}
+ .search-box{width:100%;min-width:0}
+ .search-box input{min-width:0}
+ .lesson-card{min-height:0}
+ .detail-heading{min-width:0}
+ .detail-heading>div{min-width:0}
+ .detail-status{flex:0 0 auto}
+ .detail-layout{grid-template-columns:minmax(0,1fr)}
+ .detail-aside{grid-row:auto}
+ .content-panel,.source-panel,.completion-panel,.next-panel{min-width:0}
+ footer{align-items:flex-start}
+}
+@media(max-width:420px){
+ .main-area{padding-inline:12px;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .sidebar{padding-inline:6px}
+ .sidebar .nav-button{font-size:9px;min-height:46px}
+ .sidebar .nav-button span{font-size:17px}
+ .topbar{min-height:56px}
+ .topbar-actions{gap:4px}
+ .theme-toggle{padding:7px 8px}
+ .welcome-hero{padding:22px 17px}
+ .welcome-hero h1{font-size:clamp(21px,6vw,27px)}
+ .overview-row{gap:7px}
+ .overview-stat{padding:10px 8px}
+ .overview-stat b{font-size:18px}
+ .overview-stat small{font-size:10px}
+ .detail-heading h1{overflow-wrap:anywhere}
+ .quiz-footer{align-items:flex-start}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lesson-card{transition:transform .18s ease,box-shadow .18s ease}
+ .primary-button,.secondary-button,.complete-button,.lesson-open,.nav-button{transition:transform .16s ease,opacity .16s ease}
+ .lesson-card:hover{transform:translateY(-2px)}
+ .primary-button:active,.secondary-button:active,.complete-button:active,.nav-button:active{transform:scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){
+ .lesson-card,.primary-button,.secondary-button,.complete-button,.lesson-open,.nav-button{transition:none!important;animation:none!important}
+ html{scroll-behavior:auto!important}
+}
