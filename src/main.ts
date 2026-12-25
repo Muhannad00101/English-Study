@@ -161,7 +161,7 @@ function render() {
     <main class="main-area">
       <header class="topbar"><div class="breadcrumb">M-Lingo <span>/</span> ${activeSection === "dictionary" ? "القاموس" : current ? current.title : "الرئيسية"}</div><div class="topbar-actions"><button class="language-toggle" id="language-toggle" type="button">${language==="ar"?"EN":"عربي"}</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="${theme==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن'}"><span>${theme==='dark'?'☀':'☾'}</span><b>${theme==='dark'?'الوضع الفاتح':'الوضع الداكن'}</b></button><div class="level-chip"><i></i> ${activeLesson!==null?curriculumLevels.find(x=>x.id===lessonLevelId(lessons.find(l=>l.id===activeLesson)!))?.code||'A0':activeLevelId!==null?getLevel(activeLevelId)?.code||'A0':'A0–B2'}</div></div></header>
       ${current ? lessonView(current) : activeSection === "dictionary" ? dictionaryView() : activeSection === "saved" ? savedLessonsView() : activeLevelId!==null && activeUnitId!==null ? unitView(activeLevelId,activeUnitId) : activeLevelId!==null ? levelView(activeLevelId) : homeView(filtered)}
-      <section class="contact-section" id="contact-us"><details><summary>تواصل معنا <span>إرسال اقتراح أو ملاحظة</span></summary><form name="suggestions" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="suggestion-form"><input type="hidden" name="form-name" value="suggestions"><p class="bot-field"><label>اترك هذا الحقل فارغاً <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><label class="suggestion-label" for="suggestion-text">اقتراحك</label><textarea id="suggestion-text" name="suggestion" rows="4" minlength="5" maxlength="2000" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea><div class="suggestion-actions"><button class="secondary-button" type="submit">إرسال الاقتراح</button><span id="suggestion-status" role="status" aria-live="polite"></span></div></form></details></section><footer><b>M-Lingo</b><span>مصادر الدروس الأصلية محفوظة لأصحابها · الشرح والتمارين من إعداد المنصة</span><small class="copyright">© 2026 Muhannad · جميع الحقوق محفوظة</small></footer>
+      <section class="contact-section" id="contact-us"><details><summary>تواصل معنا <span>إرسال اقتراح أو ملاحظة</span></summary><form id="suggestion-form"><p class="bot-field" aria-hidden="true"><label>اترك هذا الحقل فارغاً <input name="website" tabindex="-1" autocomplete="off"></label></p><label class="suggestion-label" for="suggestion-text">اقتراحك</label><textarea id="suggestion-text" name="suggestion" rows="4" minlength="5" maxlength="2000" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea><div class="suggestion-actions"><button class="secondary-button" type="submit">إرسال الاقتراح</button><span id="suggestion-status" role="status" aria-live="polite"></span></div></form></details></section><footer><b>M-Lingo</b><span>مصادر الدروس الأصلية محفوظة لأصحابها · الشرح والتمارين من إعداد المنصة</span><small class="copyright">© 2026 Muhannad · جميع الحقوق محفوظة</small></footer>
     </main>
   </div>`;
   translateRenderedText();
@@ -268,9 +268,7 @@ function bindEvents() {
     submit.disabled=true;status.textContent='جارٍ إرسال اقتراحك...';
     try{
       const data=new FormData(form);
-      const body=new URLSearchParams();
-      data.forEach((value,key)=>body.append(key,String(value)));
-      const response=await fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+      const response=await fetch('/api/suggestions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({suggestion:String(data.get('suggestion')||''),website:String(data.get('website')||'')})});
       if(!response.ok)throw new Error('Submission failed');
       form.reset();status.textContent='شكراً لك! وصل اقتراحك بنجاح.';
     }catch{
