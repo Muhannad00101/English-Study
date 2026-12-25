@@ -830,3 +830,32 @@ html[data-theme="dark"] footer{border-color:#292a38}
 @media(max-width:760px){
  html[data-theme="dark"] .sidebar{background:rgba(16,17,29,.97)}
 }
+
+
+/* Learning workflow: resume, saved lessons, quiz persistence */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:22px}
+.hero-actions .primary-button{margin:0}
+.continue-button{display:inline-flex;align-items:center;gap:8px;padding:12px 17px;border:1px solid rgba(255,255,255,.23);border-radius:12px;background:rgba(255,255,255,.09);color:#fff;font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.continue-button:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.saved-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;margin-inline-start:auto;border-radius:7px;background:rgba(255,255,255,.1);font-size:10px}
+.lesson-card-head{position:relative;display:flex;align-items:center;gap:8px}
+.save-lesson{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border:1px solid var(--ml-line);border-radius:10px;background:#fff;color:#9299aa;font-size:19px;line-height:1;cursor:pointer}
+.save-lesson:hover,.save-lesson.saved{border-color:#e8d99a;background:#fffbed;color:#c09124}
+.detail-heading-actions{display:flex;align-items:center;gap:10px}
+.detail-save{width:39px;height:39px;font-size:22px}
+.saved-total{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 12px;border-radius:13px;background:#eeebff;color:#6958cf;font-weight:800}
+.quiz-save-hint{display:block;margin:0 0 15px;color:#29927c;font-size:11px}
+.retry-quiz{margin-top:12px;padding:9px 13px;border:1px solid #ded8ff;border-radius:9px;background:#f5f2ff;color:#6654c9;font-size:11px;font-weight:700;cursor:pointer}
+.retry-quiz:hover{background:#ebe6ff}
+.saved-page{padding-top:38px}
+html[data-theme="dark"] .save-lesson{background:#1c1d2a;border-color:#303142;color:#a5a8b7}
+html[data-theme="dark"] .save-lesson:hover,html[data-theme="dark"] .save-lesson.saved{background:#332c1a;border-color:#69582c;color:#f1ca68}
+html[data-theme="dark"] .retry-quiz{background:#27223d;border-color:#40386a;color:#c5baff}
+html[data-theme="dark"] .saved-total{background:#29233f;color:#c6bbff}
+@media(max-width:760px){
+ .hero-actions{gap:8px;margin-top:17px}
+ .hero-actions .primary-button,.continue-button{justify-content:center;flex:1 1 130px;padding:11px 10px;font-size:11px}
+ .detail-heading-actions{gap:7px}
+ .detail-save{width:34px;height:34px}
+ .saved-count{min-width:17px;height:17px;margin:2px 0 0}
+}
