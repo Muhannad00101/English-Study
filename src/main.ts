@@ -42,7 +42,8 @@ const extraQuizQuestions: Record<number, { question: string; choices: string[]; 
 14:[{question:"ما معنى Bag؟",choices:["كتاب","حقيبة","هاتف"],answer:"حقيبة"},{question:"أي كلمة تبدأ بصوت متحرك؟",choices:["Book","Pen","Apple"],answer:"Apple"}],
 15:[{question:"أي عبارة تسأل عن بلد الشخص؟",choices:["Where are you from?","How do you spell it?","Good night"],answer:"Where are you from?"},{question:"ما معنى Family؟",choices:["عائلة","رقم","اسم"],answer:"عائلة"}]
 };
-\nconst app = document.querySelector<HTMLDivElement>("#app")!;
+
+const app = document.querySelector<HTMLDivElement>("#app")!;
 const STORAGE_KEY = "english-study-progress-v1";
 let completed = new Set<number>(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 let activeLesson: number | null = null;
