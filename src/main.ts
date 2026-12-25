@@ -150,9 +150,9 @@ function render() {
 function homeView(filtered: Lesson[]) {
   return `<section class="welcome-hero">
     <div class="hero-content">
-      <span class="hero-kicker"><i></i> مساحة تعلّم الإنجليزية</span>
-      <h1>كل كلمة جديدة،<br><em>تقرّبك من الطلاقة.</em></h1>
-      <p>تعلّم الإنجليزية خطوة بخطوة، من أول حرف إلى محادثة تثق بها.</p>
+      <span class="hero-kicker"><i></i> تعلّم على مهل، وتقدّم بثبات</span>
+      <h1>من أول كلمة،<br>إلى محادثة واثقة.</h1>
+      <p>دروس واضحة، مفردات في سياقها، وتطبيق يساعدك تستخدم الإنجليزية خارج الصفحة.</p>
       <div class="hero-actions">
         <button class="primary-button" id="jump-lessons">ابدأ التعلّم <span>←</span></button>
         ${lastLesson?'<button class="continue-button" id="continue-lesson" data-continue="'+lastLesson+'">متابعة من حيث توقفت</button>':''}
@@ -161,7 +161,7 @@ function homeView(filtered: Lesson[]) {
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-orbit"></div>
-      <div class="hero-letter-stack"><small>YOUR NEXT WORD</small><strong>Aa</strong><span>ابدأ من هنا</span></div>
+      <div class="hero-letter-stack"><small>كلمة جديدة</small><strong>Aa</strong><span>تعلّم · جرّب · استخدم</span></div>
       <div class="hero-word-card word-card-one"><small>HELLO</small><b>مرحبًا</b><i>01</i></div>
       <div class="hero-word-card word-card-two"><small>GROW</small><b>تطوّر</b><i>02</i></div>
       <span class="hero-spark">✳</span>
