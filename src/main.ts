@@ -118,8 +118,24 @@ function lessonVideoView(l: Lesson) {
       </div>
       <div class="motion-progress"><span></span></div><div class="motion-play-mark">ES<span>•</span></div>
     </div>
-    <div class="motion-caption"><span>شرح مرئي من إعداد English Study</span><span>يتكرر تلقائياً <b>↻</b></span></div>
+    <div class="motion-caption"><span>شرح مرئي من إعداد English Study</span><div class="motion-audio-controls"><button type="button" class="motion-audio-button" data-speech-play>▶ استمع للشرح</button><button type="button" class="motion-audio-stop" data-speech-stop>إيقاف الصوت</button><span class="motion-audio-status" data-speech-status aria-live="polite">شرح صوتي عربي مع نطق إنجليزي</span></div></div>
   </article>`;
+}
+function speakLesson(l: Lesson) {
+  const synth = window.speechSynthesis;
+  const status = document.querySelector<HTMLElement>("[data-speech-status]");
+  if (!synth || typeof SpeechSynthesisUtterance === "undefined") { if (status) status.textContent = "المتصفح لا يدعم تشغيل الصوت."; return; }
+  synth.cancel();
+  const voices = synth.getVoices();
+  const arVoice = voices.find(v => v.lang.toLowerCase().startsWith("ar-sa")) || voices.find(v => v.lang.toLowerCase().startsWith("ar"));
+  const enVoice = voices.find(v => v.lang.toLowerCase().startsWith("en-us")) || voices.find(v => v.lang.toLowerCase().startsWith("en"));
+  const queue: {text:string; lang:string; voice?:SpeechSynthesisVoice; rate:number}[] = [];
+  queue.push({text:"أهلاً بك. في هذا الدرس سنتعلم " + l.title + ". باللغة الإنجليزية: " + l.en + ".",lang:"ar-SA",voice:arVoice,rate:0.92});
+  queue.push({text:"لنستمع إلى أهم كلمات الدرس. كرر كل كلمة بعد سماعها.",lang:"ar-SA",voice:arVoice,rate:0.92});
+  l.words.slice(0,4).forEach(word => { queue.push({text:word.en,lang:"en-US",voice:enVoice,rate:0.82}); queue.push({text:word.ar,lang:"ar-SA",voice:arVoice,rate:0.92}); });
+  queue.push({text:"والآن حان وقت التطبيق. " + l.practice + " أحسنت. أعد الاستماع والتكرار حتى يتحسن نطقك.",lang:"ar-SA",voice:arVoice,rate:0.92});
+  if (status) status.textContent = "الصوت يعمل الآن…";
+  queue.forEach((part,index) => { const u = new SpeechSynthesisUtterance(part.text); u.lang=part.lang; u.rate=part.rate; if(part.voice)u.voice=part.voice; u.onend=()=>{if(index===queue.length-1 && status)status.textContent="انتهى الشرح الصوتي.";}; u.onerror=()=>{if(status)status.textContent="تعذّر تشغيل الصوت؛ جرّب مرة أخرى.";}; synth.speak(u); });
 }
 function lessonView(l: Lesson) {
   const quizQuestions = [{question:l.question, choices:l.choices, answer:l.answer}, ...(extraQuizQuestions[l.id] || [])];
@@ -152,6 +168,8 @@ function bindEvents() {
     }finally{submit.disabled=false;}
   });
   document.querySelector("#theme-toggle")?.addEventListener("click",()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,theme);render();});
+  document.querySelector("[data-speech-play]")?.addEventListener("click",()=>{if(activeLesson!==null){const lesson=lessons.find(l=>l.id===activeLesson);if(lesson)speakLesson(lesson);}});
+  document.querySelector("[data-speech-stop]")?.addEventListener("click",()=>{window.speechSynthesis?.cancel();const status=document.querySelector<HTMLElement>("[data-speech-status]");if(status)status.textContent="تم إيقاف الصوت.";});
   document.querySelector('#nav-home')?.addEventListener('click',()=>{activeLesson=null;selectedAnswers={};checkedAnswers.clear();render();});
   document.querySelector('#nav-lessons')?.addEventListener('click',()=>{activeLesson=null;selectedAnswers={};checkedAnswers.clear();render();document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'});});
   document.querySelector('#jump-lessons')?.addEventListener('click',()=>document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'}));
