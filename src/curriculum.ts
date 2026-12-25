@@ -12,7 +12,7 @@ type Seed = {
  id:number; level:number; unit:number; title:string; en:string; description:string;
  core:string; form:string; use:string;
  examples:[CurriculumExample,CurriculumExample];
- words:[string,string,string,string];
+ words:[string,string,string,string,string,string,string,string,string,string,string,string];
  practice:string; q:string; choices:[string,string,string]; answer:string;
  q2:[string,[string,string,string],string]; q3:[string,[string,string,string],string];
  wrong:string; correct:string; why:string;
