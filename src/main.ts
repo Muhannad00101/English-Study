@@ -89,7 +89,7 @@ function render() {
     <main class="main-area">
       <header class="topbar"><div class="breadcrumb">English Study <span>/</span> ${current ? current.title : 'الرئيسية'}</div><div class="topbar-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="${theme==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن'}"><span>${theme==='dark'?'☀':'☾'}</span><b>${theme==='dark'?'الوضع الفاتح':'الوضع الداكن'}</b></button><div class="level-chip"><i></i> Beginner · A0</div></div></header>
       ${current ? lessonView(current) : homeView(filtered)}
-      <footer><b>English Study</b><span>مصادر الدروس الأصلية محفوظة لأصحابها · الشرح والتمارين من إعداد المنصة</span><small class="copyright">© 2026 Muhannad · جميع الحقوق محفوظة</small></footer>
+      <section class="contact-section" id="contact-us"><details><summary>تواصل معنا <span>إرسال اقتراح أو ملاحظة</span></summary><form name="suggestions" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="suggestion-form"><input type="hidden" name="form-name" value="suggestions"><p class="bot-field"><label>اترك هذا الحقل فارغاً <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><label class="suggestion-label" for="suggestion-text">اقتراحك</label><textarea id="suggestion-text" name="suggestion" rows="4" minlength="5" maxlength="2000" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea><div class="suggestion-actions"><button class="secondary-button" type="submit">إرسال الاقتراح</button><span id="suggestion-status" role="status" aria-live="polite"></span></div></form></details></section><footer><b>English Study</b><span>مصادر الدروس الأصلية محفوظة لأصحابها · الشرح والتمارين من إعداد المنصة</span><small class="copyright">© 2026 Muhannad · جميع الحقوق محفوظة</small></footer>
     </main>
   </div>`;
   bindEvents();
@@ -123,6 +123,25 @@ function lessonView(l: Lesson) {
   <aside class="detail-aside"><div class="completion-panel"><h3>إنهاء الدرس</h3><p>بعد قراءة الملخص وإكمال التدريب، علّم الدرس كمكتمل لحفظ تقدمك.</p><button class="complete-button" id="mark-complete">${completed.has(l.id)?'إلغاء إكمال الدرس':'✓ إكمال الدرس'}</button></div><div class="next-panel"><small>الدرس التالي</small><b>${lessons.find(x=>x.id===l.id+1)?.title || 'انتهت الوحدة'}</b><button id="next-lesson" ${l.id===lessons.length?'disabled':''}>التالي ←</button></div></aside></div></section>`;
 }
 function bindEvents() {
+  const suggestionForm=document.querySelector<HTMLFormElement>('#suggestion-form');
+  suggestionForm?.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=suggestionForm;
+    const status=document.querySelector<HTMLElement>('#suggestion-status');
+    const submit=form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if(!form.reportValidity()||!status||!submit)return;
+    submit.disabled=true;status.textContent='جارٍ إرسال اقتراحك...';
+    try{
+      const data=new FormData(form);
+      const body=new URLSearchParams();
+      data.forEach((value,key)=>body.append(key,String(value)));
+      const response=await fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+      if(!response.ok)throw new Error('Submission failed');
+      form.reset();status.textContent='شكراً لك! وصل اقتراحك بنجاح.';
+    }catch{
+      status.textContent='تعذّر الإرسال حالياً. حاول مرة أخرى لاحقاً.';
+    }finally{submit.disabled=false;}
+  });
   document.querySelector("#theme-toggle")?.addEventListener("click",()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,theme);render();});
   document.querySelector('#nav-home')?.addEventListener('click',()=>{activeLesson=null;selectedAnswers={};checkedAnswers.clear();render();});
   document.querySelector('#nav-lessons')?.addEventListener('click',()=>{activeLesson=null;selectedAnswers={};checkedAnswers.clear();render();document.querySelector('#lesson-list')?.scrollIntoView({behavior:'smooth'});});
