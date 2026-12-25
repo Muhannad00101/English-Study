@@ -129,13 +129,14 @@ function applyTheme() { document.documentElement.dataset.theme = theme; applyLan
 function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); }
 function saveBookmarks(){localStorage.setItem(SAVED_LESSONS_KEY,JSON.stringify([...savedLessons]));}
 function lessonLevelId(lesson:Lesson){return lesson.levelId||1;}
+function lessonUnitId(lesson:Lesson){if(lesson.unitId)return lesson.unitId;if(lesson.id<=15)return 1;if(lesson.id<=30)return 2;if(lesson.id<=45)return 3;return 4;}
 function getLevelLessons(levelId:number){return lessons.filter(l=>lessonLevelId(l)===levelId);}
 function getLevel(levelId:number){return curriculumLevels.find(level=>level.id===levelId);}
 function getLevelUnits(levelId:number){return curriculumUnits.filter(unit=>unit.levelId===levelId).sort((a,b)=>a.id-b.id);}
 function getUnitLessons(levelId:number,unitId:number){const unit=curriculumUnits.find(u=>u.levelId===levelId&&u.id===unitId);return unit?unit.lessonIds.map(id=>lessons.find(l=>l.id===id)).filter((l):l is Lesson=>Boolean(l)):[];}
 function isLevelUnlocked(levelId:number){if(levelId===1)return true;for(let previous=1;previous<levelId;previous++){const required=getLevelLessons(previous);if(!required.length||!required.every(l=>completed.has(l.id)))return false;}return true;}
 function isUnitUnlocked(levelId:number,unitId:number){if(!isLevelUnlocked(levelId))return false;if(unitId===1)return true;const units=getLevelUnits(levelId);for(const unit of units){if(unit.id>=unitId)break;if(!unit.lessonIds.every(id=>completed.has(id)))return false;}return true;}
-function isLessonUnlocked(id:number){const lesson=lessons.find(l=>l.id===id);if(!lesson)return false;return isUnitUnlocked(lessonLevelId(lesson),lesson.unitId||1);}
+function isLessonUnlocked(id:number){const lesson=lessons.find(l=>l.id===id);if(!lesson)return false;return isUnitUnlocked(lessonLevelId(lesson),lessonUnitId(lesson));}
 function unitCompletion(levelId:number,unitId:number){const items=getUnitLessons(levelId,unitId);const done=items.filter(l=>completed.has(l.id)).length;return {done,total:items.length,percent:items.length?Math.round(done/items.length*100):0};}
 function levelCompletion(levelId:number){const items=getLevelLessons(levelId);const done=items.filter(l=>completed.has(l.id)).length;return {done,total:items.length,percent:items.length?Math.round(done/items.length*100):0};}
 function nextCurriculumLesson(lesson:Lesson):Lesson|null{const levelId=lessonLevelId(lesson),unitId=lesson.unitId||1;const currentUnit=getUnitLessons(levelId,unitId);const index=currentUnit.findIndex(l=>l.id===lesson.id);if(index>=0&&index<currentUnit.length-1)return currentUnit[index+1];const nextUnit=getLevelUnits(levelId).find(u=>u.id===unitId+1);if(nextUnit&&isUnitUnlocked(levelId,nextUnit.id))return getUnitLessons(levelId,nextUnit.id)[0]||null;const nextLevel=getLevel(levelId+1);if(nextLevel&&isLevelUnlocked(levelId+1)){const firstUnit=getLevelUnits(levelId+1)[0];return firstUnit?getUnitLessons(levelId+1,firstUnit.id)[0]||null:null;}return null;}
@@ -243,7 +244,7 @@ function shuffleQuizChoices(choices:string[],seed:string):string[]{const result=
 
 function lessonView(l: Lesson) {
   const levelMeta=getLevel(lessonLevelId(l));
-  const unitMeta=curriculumUnits.find(u=>u.levelId===lessonLevelId(l)&&u.id===(l.unitId||1));
+  const unitMeta=curriculumUnits.find(u=>u.levelId===lessonLevelId(l)&&u.id===(lessonUnitId(l)));
   const quizQuestions = l.questions || unitReviewQuestionBanks[l.id] || (l.id === 15 ? unitOneReviewQuestions : [{question:l.question, choices:l.choices, answer:l.answer}, ...(extraQuizQuestions[l.id] || [])]);
   const quizFinished = quizQuestions.every((q,i)=>checkedAnswers.has(l.id+'-'+i));
   return `<section class="lesson-detail"><button class="back-button" id="back-home">→ العودة إلى الدروس</button><div class="detail-heading"><div><span class="eyebrow dark">LESSON ${String(l.id).padStart(2,'0')} · ${escapeHtml(levelMeta?.code||"A0")}</span><h1>${l.title}</h1><p class="english-title">${l.en} <span>· ${l.duration}</span></p><small class="lesson-location">${escapeHtml(levelMeta?.title||"")} · ${escapeHtml(unitMeta?.title||"")}</small></div><div class="detail-heading-actions"><button class="save-lesson detail-save ${savedLessons.has(l.id)?'saved':''}" data-save="${l.id}" type="button" aria-label="${savedLessons.has(l.id)?'إزالة من المحفوظات':'حفظ الدرس'}">${savedLessons.has(l.id)?'★':'☆'}</button><span class="detail-status ${completed.has(l.id)?'finished':''}">${completed.has(l.id)?'✓ مكتمل':'درس جديد'}</span></div></div>
