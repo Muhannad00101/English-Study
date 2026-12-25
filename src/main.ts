@@ -129,7 +129,7 @@ function render() {
   app.innerHTML = `
   <div class="layout">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-logo">M</div><div><b>M-Lingo</b><small>تعلّم الإنجليزية خطوة بخطوة</small></div></div>
+      <div class="brand"><div class="brand-logo"><span>M</span><i></i></div><div><b>M-Lingo</b><small>تعلّم الإنجليزية خطوة بخطوة</small></div></div>
       <div class="side-caption">مساحة التعلّم</div>
       <button class="nav-button ${activeSection==='home'&&activeLesson===null?'selected':''}" id="nav-home"><span>⌂</span> الرئيسية</button>
       <button class="nav-button ${activeSection==='home'&&activeLesson!==null?'selected':''}" id="nav-lessons"><span>▤</span> الدروس</button>
@@ -148,7 +148,25 @@ function render() {
   bindEvents();
 }
 function homeView(filtered: Lesson[]) {
-  return `<section class="welcome-hero"><div class="hero-content"><span class="eyebrow">LEARN · PRACTICE · IMPROVE</span><h1>ابدأ رحلتك في الإنجليزية،<br><em>من الصفر إلى الثقة.</em></h1><p>منهج تأسيسي يجمع الشرح العربي والإنجليزي، والمفردات، والتطبيق والاختبارات.</p><div class="hero-actions"><button class="primary-button" id="jump-lessons">ابدأ التعلّم <span>←</span></button>${lastLesson?'<button class="continue-button" id="continue-lesson" data-continue="'+lastLesson+'">متابعة التعلّم ←</button>':''}</div></div><div class="hero-visual"><div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-book">A<span>ABC</span></div><div class="floating-tag tag-top">✦ Learn</div><div class="floating-tag tag-bottom">Practice · Repeat</div></div></section>
+  return `<section class="welcome-hero">
+    <div class="hero-content">
+      <span class="hero-kicker"><i></i> مساحة تعلّم الإنجليزية</span>
+      <h1>كل كلمة جديدة،<br><em>تقرّبك من الطلاقة.</em></h1>
+      <p>تعلّم الإنجليزية خطوة بخطوة، من أول حرف إلى محادثة تثق بها.</p>
+      <div class="hero-actions">
+        <button class="primary-button" id="jump-lessons">ابدأ التعلّم <span>←</span></button>
+        ${lastLesson?'<button class="continue-button" id="continue-lesson" data-continue="'+lastLesson+'">متابعة من حيث توقفت</button>':''}
+      </div>
+      <div class="hero-meta"><span>59 درسًا تأسيسيًا</span><span>شرح وتطبيق واختبارات</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-orbit"></div>
+      <div class="hero-letter-stack"><small>YOUR NEXT WORD</small><strong>Aa</strong><span>ابدأ من هنا</span></div>
+      <div class="hero-word-card word-card-one"><small>HELLO</small><b>مرحبًا</b><i>01</i></div>
+      <div class="hero-word-card word-card-two"><small>GROW</small><b>تطوّر</b><i>02</i></div>
+      <span class="hero-spark">✳</span>
+    </div>
+  </section>
   <section class="overview-row"><div><span class="eyebrow dark">YOUR LEARNING JOURNEY</span><h2>مستواك الحالي: A0</h2><p>منهج تأسيسي متكامل من 59 درسًا</p></div><div class="overview-stat"><b>${completed.size}/${lessons.length}</b><small>دروس مكتملة</small></div><div class="overview-stat"><b>${progressPercent()}%</b><small>نسبة الإنجاز</small></div><div class="overview-stat"><b>${studyStreak}</b><small>أيام متتالية</small></div></section>
   <section class="lesson-section" id="lesson-list"><div class="section-title"><div><span class="eyebrow dark">A0 · BEGINNER</span><h2>الدروس التأسيسية</h2><p>اختر درساً للبدء أو تابع من حيث توقفت.</p></div><label class="search-box"><span>⌕</span><input id="lesson-search" placeholder="ابحث عن درس..." value="${escapeHtml(searchTerm)}" /></label></div>
   <div class="lesson-grid">${filtered.map(l=>`<article class="lesson-card ${completed.has(l.id)?'is-complete':''}"><div class="lesson-card-head"><span class="lesson-number">${String(l.id).padStart(2,'0')}</span><span class="lesson-duration">${l.duration}</span><button class="save-lesson ${savedLessons.has(l.id)?'saved':''}" data-save="${l.id}" type="button" aria-label="${savedLessons.has(l.id)?'إزالة من المحفوظات':'حفظ الدرس'}">${savedLessons.has(l.id)?'★':'☆'}</button></div><span class="lesson-group">${l.group}</span><h3>${l.title}</h3><p class="lesson-en">${l.en}</p><p class="lesson-desc">${l.description}</p><button class="lesson-open" data-open="${l.id}">${completed.has(l.id)?'مراجعة الدرس':'ابدأ الدرس'} <span>←</span></button>${completed.has(l.id)?'<span class="done-mark">✓ مكتمل</span>':''}</article>`).join('') || '<div class="empty-state">لا توجد دروس تطابق بحثك.</div>'}</div></section>`;
