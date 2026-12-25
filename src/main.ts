@@ -88,7 +88,7 @@ function render() {
     <main class="main-area">
       <header class="topbar"><div class="breadcrumb">English Study <span>/</span> ${current ? current.title : 'الرئيسية'}</div><div class="topbar-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="${theme==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن'}"><span>${theme==='dark'?'☀':'☾'}</span><b>${theme==='dark'?'الوضع الفاتح':'الوضع الداكن'}</b></button><div class="level-chip"><i></i> Beginner · A0</div></div></header>
       ${current ? lessonView(current) : homeView(filtered)}
-      <footer><b>English Study</b><span>مصادر الدروس الأصلية محفوظة لأصحابها · الشرح والتمارين من إعداد المنصة</span></footer>
+      <footer><b>English Study</b><span>مصادر الدروس الأصلية محفوظة لأصحابها · الشرح والتمارين من إعداد المنصة</span><small class="copyright">© 2026 Muhannad · جميع الحقوق محفوظة</small></footer>
     </main>
   </div>`;
   bindEvents();
