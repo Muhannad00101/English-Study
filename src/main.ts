@@ -120,8 +120,7 @@ function saveLearningActivity(){const today=new Date();const date=[today.getFull
 const THEME_KEY = "english-study-theme-v1";
 let theme: "light" | "dark" = (localStorage.getItem(THEME_KEY) as "light" | "dark") || "light";
 const language:"ar"="ar";
-function applyLanguage(){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.dataset.language="ar";}app.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>("[placeholder]").forEach(el=>{const value=el.getAttribute("placeholder")||"";if(englishText[value])el.setAttribute("placeholder",englishText[value]);});}
-
+function applyLanguage(){document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.dataset.language="ar";}
 function applyTheme() { document.documentElement.dataset.theme = theme; applyLanguage(); }
 
 function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); }
