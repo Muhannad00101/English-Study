@@ -52,3 +52,8 @@
 @media(max-width:380px){.ml-auth-card{padding-inline:19px}.ml-auth-card h1{font-size:25px}.ml-auth-brand{margin-bottom:27px}.ml-auth-form{gap:14px}.ml-auth-form input{height:48px}}
 @media(max-height:650px) and (min-width:801px){.ml-auth-card{padding-block:22px}.ml-auth-brand{margin-bottom:22px}.ml-auth-desc{margin-bottom:16px}.ml-auth-form{gap:12px}.ml-auth-divider{margin:13px 0}.ml-auth-switch{margin-top:14px}.ml-auth-book{width:125px;height:145px;font-size:58px}.ml-auth-aside h2{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){.ml-auth-submit,.ml-auth-form input,.ml-google-button{transition:none}}
+
+/* Keep authentication fields comfortably separated. */
+#ml-auth-form,#ml-new-password{display:grid;gap:22px;width:100%}
+#ml-auth-form>label,#ml-new-password>label{display:grid;gap:10px;margin:0;line-height:1.7}
+#ml-auth-form input,#ml-new-password input{margin-top:2px}
