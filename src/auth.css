@@ -32,7 +32,7 @@
 .ml-auth-message[hidden]{display:none}
 .ml-auth-message.error{background:#522b352e;border-color:#8b4654;color:#ffc2cb}
 .ml-auth-message.success{background:#1c49392e;border-color:#34775b;color:#a7e9c9}
-.ml-auth-aside{position:absolute;z-index:0;inset-block:0;inset-inline-end:0;width:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:clamp(28px,5vw,64px);border-inline-start:1px solid #ffffff0c;background:radial-gradient(ellipse at 50% 42%,#8c7aff14,transparent 58%)}
+.ml-auth-aside{grid-column:2;grid-row:1;position:relative;z-index:0;width:100%;min-width:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:clamp(28px,5vw,64px);border-inline-start:1px solid #ffffff0c;background:radial-gradient(ellipse at 50% 42%,#8c7aff14,transparent 58%)}
 .ml-auth-aside h2{color:white;font-size:clamp(22px,2.5vw,29px);line-height:1.8;margin:42px 0 7px}
 .ml-auth-aside p{max-width:300px;color:#9ba8bb;font-size:13px;line-height:1.9;margin:0}
 .ml-auth-book{width:150px;height:175px;border-radius:18px 28px 28px 18px;background:linear-gradient(145deg,#b3a7ff,#6654d4);display:grid;place-content:center;font:800 70px Manrope;color:white;transform:rotate(-7deg);box-shadow:20px 24px 55px #0008,0 0 60px #8d7aff22}
@@ -40,14 +40,15 @@
 .ml-config-steps{display:grid;gap:12px;margin:24px 0;padding:18px;background:#121e30;border:1px solid #344156;border-radius:12px}
 .ml-config-steps code{direction:ltr;color:#b6aaff;overflow-wrap:anywhere}
 .ml-config-card a{color:#b6aaff}
-#ml-account-control{position:fixed;z-index:1000;top:14px;left:18px;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif}
-.ml-account-trigger{border:1px solid #dce2ed;border-radius:25px;background:white;color:#233047;padding:8px 12px;cursor:pointer}
-.ml-account-trigger b{display:inline-grid;place-items:center;background:#e9e4ff;color:#6554cc;border-radius:50%;width:24px;height:24px;margin-left:7px}
-.ml-account-menu{position:absolute;top:45px;left:0;width:210px;padding:12px;background:white;color:#233047;border:1px solid #e2e7ef;border-radius:12px;box-shadow:0 14px 40px #18233720}
+#ml-account-control{position:relative;z-index:20;flex:0 0 auto;direction:rtl;font-family:'IBM Plex Sans Arabic',sans-serif}
+.ml-account-trigger{display:inline-flex;align-items:center;gap:7px;max-width:190px;min-height:38px;border:1px solid #dce2ed;border-radius:10px;background:white;color:#233047;padding:6px 10px;cursor:pointer;font:600 11px 'IBM Plex Sans Arabic'}
+.ml-account-trigger b{display:inline-grid;place-items:center;flex:0 0 24px;background:#e9e4ff;color:#6554cc;border-radius:50%;width:24px;height:24px}
+.ml-account-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(240px,calc(100vw - 32px));padding:12px;background:white;color:#233047;border:1px solid #e2e7ef;border-radius:12px;box-shadow:0 14px 40px #18233720}
+.ml-account-menu[hidden]{display:none}
 .ml-account-menu[hidden]{display:none}
 .ml-account-menu small{display:block;direction:ltr;overflow-wrap:anywhere;padding:8px}
 .ml-account-menu button{width:100%;padding:10px;border:0;background:#fff1f1;color:#b13e4b;border-radius:8px;cursor:pointer}
-@media(max-width:800px){.ml-auth-shell{grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 50% 0%,#6958ce2b,transparent 48%),#0c1422}.ml-auth-aside{display:none}.ml-auth-card{grid-column:1;width:min(100%,520px);padding:34px 25px 82px;min-height:100vh;min-height:100svh}.ml-auth-brand{margin-bottom:clamp(28px,6vh,45px)}#ml-account-control{top:auto;bottom:12px;left:12px}}
+@media(max-width:800px){.ml-auth-shell{grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 50% 0%,#6958ce2b,transparent 48%),#0c1422}.ml-auth-aside{display:none}.ml-auth-card{grid-column:1;grid-row:1;width:min(100%,520px);padding:34px 25px 54px;min-height:100vh;min-height:100svh}.ml-auth-brand{margin-bottom:clamp(28px,6vh,45px)}}
 @media(max-width:380px){.ml-auth-card{padding-inline:19px}.ml-auth-card h1{font-size:25px}.ml-auth-brand{margin-bottom:27px}.ml-auth-form{gap:14px}.ml-auth-form input{height:48px}}
 @media(max-height:650px) and (min-width:801px){.ml-auth-card{padding-block:22px}.ml-auth-brand{margin-bottom:22px}.ml-auth-desc{margin-bottom:16px}.ml-auth-form{gap:12px}.ml-auth-divider{margin:13px 0}.ml-auth-switch{margin-top:14px}.ml-auth-book{width:125px;height:145px;font-size:58px}.ml-auth-aside h2{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){.ml-auth-submit,.ml-auth-form input,.ml-google-button{transition:none}}
