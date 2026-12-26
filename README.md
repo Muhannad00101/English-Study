@@ -49,3 +49,21 @@ npm run build
 - `SUGGESTION_TO`: البريد الذي يستقبل اقتراحات الطلاب.
 
 بعد إضافة المتغيرات، أعد نشر المشروع. لا يعتبر النموذج جاهزاً لاستقبال البريد حتى يتم توثيق نطاق المرسل وإضافة مفتاح Resend الصحيح.
+
+
+## M-Lingo accounts (Supabase)
+
+The account screen supports email/password sign-up and sign-in, password reset, Google OAuth, and per-user cloud progress sync. Configure these build-time variables in your hosting provider (Production, Preview, and Development as needed):
+
+- `VITE_SUPABASE_URL`: Supabase project URL.
+- `VITE_SUPABASE_ANON_KEY`: Supabase publishable/anon key. Never use the `service_role` key in browser code.
+
+Then:
+
+1. Run `supabase/schema.sql` in the Supabase SQL Editor.
+2. In Supabase Authentication > URL Configuration, add your deployed site URL and preview URLs to the allowed redirect URLs.
+3. In Authentication > Providers, enable Email. Configure email confirmation and production SMTP for reliable verification and password-reset delivery.
+4. To enable Google sign-in, configure the Google OAuth client in Google Cloud, add its client ID and secret to Supabase Authentication > Providers > Google, and use the callback URL shown by Supabase in Google Cloud.
+5. Add the two environment variables to your hosting project and trigger a fresh deployment.
+
+Progress is stored in the browser and synchronized to the authenticated user's `user_progress` row. Row Level Security policies in the SQL file restrict each user to their own row. The implementation uses Supabase Auth and PostgREST directly, so it does not add a client dependency.
