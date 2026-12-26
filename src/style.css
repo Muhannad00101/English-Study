@@ -1444,3 +1444,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .level-card,.unit-card,.progress-track>i,.level-open-button,.unit-open-button{transition:none}
  .level-card.is-unlocked:hover,.unit-card:not(.is-locked):hover,.level-open-button:hover:not(:disabled),.unit-open-button:hover:not(:disabled){transform:none}
 }
+
+/* M-Lingo writing fields: integrated surfaces instead of stark white boxes. */
+.contact-section textarea,.notes-panel textarea,#learning-response,.learning-application textarea,#suggestion-text{display:block;width:100%;min-height:112px;padding:14px 16px;border:1px solid #dcd8f2;border-radius:13px;background:linear-gradient(145deg,#f5f3ff 0%,#f1f7fb 100%);color:#263149;font:inherit;font-size:14px;line-height:1.9;outline:none;box-shadow:inset 0 1px 2px rgba(39,45,75,.025);transition:border-color .2s,box-shadow .2s,background .2s}
+.contact-section textarea:focus,.notes-panel textarea:focus,#learning-response:focus,.learning-application textarea:focus,#suggestion-text:focus{border-color:#9586e9;background:#f7f5ff;box-shadow:0 0 0 4px rgba(117,100,223,.11)}
+.contact-section textarea::placeholder,.notes-panel textarea::placeholder,#learning-response::placeholder,.learning-application textarea::placeholder,#suggestion-text::placeholder{color:#8b91a5;opacity:1}
+html[data-theme="dark"] .contact-section textarea,html[data-theme="dark"] .notes-panel textarea,html[data-theme="dark"] #learning-response,html[data-theme="dark"] .learning-application textarea,html[data-theme="dark"] #suggestion-text{background:linear-gradient(145deg,#171827 0%,#151d2b 100%);border-color:#37334f;color:#f1efff}
+html[data-theme="dark"] .contact-section textarea:focus,html[data-theme="dark"] .notes-panel textarea:focus,html[data-theme="dark"] #learning-response:focus,html[data-theme="dark"] .learning-application textarea:focus,html[data-theme="dark"] #suggestion-text:focus{background:#1b1b2c;border-color:#9385ed;box-shadow:0 0 0 4px rgba(147,133,237,.16)}
