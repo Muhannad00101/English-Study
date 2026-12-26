@@ -1,4 +1,5 @@
 import "./style.css";
+import { initAuthGate } from "./auth";
 import { advancedLessons, curriculumLevels, curriculumUnits } from "./curriculum";
 
 type Lesson = {
@@ -335,3 +336,4 @@ function bindEvents() {
 function escapeHtml(s:string){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));}
 function escapeAttr(s:string){return escapeHtml(s);}
 render();
+void initAuthGate(app);
